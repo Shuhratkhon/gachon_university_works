@@ -1,0 +1,148 @@
+* {
+    box-sizing:border-box;
+}
+body {
+    margin:0;
+    font-family:"Segoe UI",system-ui,sans-serif;
+    background:#eef2f7;
+    color:#1f2a3c;
+}
+#root {
+    max-width:560px;
+    margin:0 auto;
+    padding:30px 20px 60px;
+}
+.back {
+    color:#2f6f6a;
+    text-decoration:none;
+    font-weight:600;
+}
+h1 {
+    margin:8px 0 18px;
+}
+.editor,
+.preview {
+    background:#fff;
+    border-radius:16px;
+    padding:26px;
+    box-shadow:0 6px 18px #1f2a3c14;
+}
+.field {
+    margin:0 0 16px;
+    border:none;
+    padding:0;
+}
+.field > label,
+.field legend {
+    display:block;
+    font-weight:600;
+    margin-bottom:6px;
+}
+input,
+select,
+textarea,
+button {
+    font:inherit;
+}
+.field input:not([type=radio]):not([type=file]),
+.field select,
+.field textarea {
+    width:100%;
+    padding:9px 11px;
+    border:1px solid #c5cfdc;
+    border-radius:8px;
+}
+[aria-invalid=true] {
+    border-color:#d64545 !important;
+    background:#fff6f6;
+}
+:focus-visible {
+    outline:3px solid #2f9e94;
+    outline-offset:2px;
+}
+.radios {
+    display:flex;
+    gap:16px;
+}
+small {
+    color:#6b778c;
+}
+small.over {
+    color:#d64545;
+    font-weight:700;
+}
+.error {
+    color:#d64545;
+    margin:4px 0 0;
+    font-size:13px;
+}
+.thumb {
+    display:block;
+    margin-top:8px;
+    width:90px;
+    height:90px;
+    object-fit:cover;
+    border-radius:50%;
+}
+.tag-input {
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    padding:6px;
+    border:1px solid #c5cfdc;
+    border-radius:8px;
+}
+.tag-input input {
+    border:none !important;
+    flex:1;
+    min-width:120px;
+}
+.tag-input span,
+.tags span {
+    background:#d9f1ee;
+    color:#1f6b64;
+    border-radius:999px;
+    padding:3px 10px;
+    font-size:13px;
+}
+.tag-input span button {
+    border:none;
+    background:none;
+    color:#1f6b64;
+    cursor:pointer;
+    padding:0 0 0 2px;
+}
+.save,
+.preview button {
+    width:100%;
+    padding:11px;
+    border:none;
+    border-radius:10px;
+    background:#2f6f6a;
+    color:#fff;
+    font-weight:700;
+    cursor:pointer;
+}
+.preview {
+    text-align:center;
+}
+.preview img {
+    width:120px;
+    height:120px;
+    border-radius:50%;
+    object-fit:cover;
+}
+.preview h2 {
+    margin:10px 0 2px;
+}
+.meta {
+    color:#6b778c;
+    margin:0 0 12px;
+}
+.tags {
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    justify-content:center;
+    margin-bottom:18px;
+}

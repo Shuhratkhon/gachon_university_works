@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 13 | React Forms and Routing</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="topbar">
+        <a class="brand" href="../index.html">Web Programming Course</a>
+        <a class="home-link" href="../index.html">← All weekly homeworks</a>
+    </header>
+
+    <main class="container" id="main">
+        <section class="hero">
+            <p class="eyebrow">WEEK 13 · CONTROLLED COMPONENTS AND REACT ROUTER</p>
+            <h1>Forms that React controls and <span>pages without reloads</span></h1>
+            <p class="lead">Controlled inputs keep every form value in state, so validation is just a function of that state.
+                React Router turns one HTML page into many "pages" that switch without reloading. All the router apps use HashRouter, so they work on GitHub Pages.</p>
+            <div class="tags"><span>controlled inputs</span><span>validation</span><span>React Router v6</span><span>NavLink</span><span>useParams</span><span>useNavigate</span><span>Outlet</span></div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <h2>Homework and challenge apps</h2>
+                <p>Each one is a full app in its own folder.</p>
+            </div>
+            <div class="hw-grid">
+                <article class="hw">
+                    <span class="label">HOMEWORK</span>
+                    <h3>Student profile editor</h3>
+                    <p>Name, student ID (exactly 10 digits), major (dropdown), year (radio buttons), bio with a live counter (under 200) and a photo with a preview, all required.
+                        A valid submit shows a profile card. Stretch goal done: skills as tags (Enter adds one, × removes it).</p>
+                    <a class="btn" href="profile_editor/index.html">Open the app →</a>
+                </article>
+                <article class="hw">
+                    <span class="label">HOMEWORK</span>
+                    <h3>Portfolio as a React Router app</h3>
+                    <p>Home, About, Projects and Contact in one layout with NavLink navigation, a <code>/projects/:id</code> page for each project,
+                        data in <code>data.js</code>, and a controlled contact form that logs to the console. It also covers the portfolio code challenge: stats, photo, tech filter, Back button and a 404 page.</p>
+                    <a class="btn" href="router_portfolio/index.html">Open the app →</a>
+                </article>
+                <article class="hw">
+                    <span class="label">PRACTICE CHALLENGE</span>
+                    <h3>Course catalog</h3>
+                    <p>Routes <code>/</code>, <code>/courses</code> (five courses), <code>/courses/:id</code>, <code>/about</code> and a 404 page with a link home.
+                        Bonus done: the navbar highlights the active link.</p>
+                    <a class="btn" href="course_catalog/index.html">Open the app →</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <h2>Practice: React forms</h2>
+                <p>The code challenge, the study guide and the video lecture challenge.</p>
+            </div>
+
+            <article class="ex">
+                <div class="ex-head"><b>P1</b><h3>Code challenge: multi-step registration</h3></div>
+                <p class="goal">Goal: three steps (personal info, account, preferences with a review), Next disabled until the step is valid, "Step 2 of 3", data kept on Previous, the whole object logged on submit.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/p1_multi_step.jsx"></pre><div class="out" id="p1"></div></div>
+                <p class="result">One state object holds all three steps, so going back loses nothing. The password is hidden with dots in the review.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>P2</b><h3>Live character counter</h3></div>
+                <p class="goal">Goal: a controlled textarea, max 200 characters, a live "X / 200" counter, disabled at the limit.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/p2_char_counter.jsx"></pre><div class="out" id="p2"></div></div>
+                <p class="result">It disables itself at 200. A disabled box can't be edited, so "Delete 20" and "Clear" buttons get you out of it.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>P3</b><h3>Contact form with validation</h3></div>
+                <p class="goal">Goal: name, email and message validated on submit with an error next to each field, then a thank-you and a reset form.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/p3_contact_form.jsx"></pre><div class="out" id="p3"></div></div>
+                <p class="result">One handleChange for all fields, e.preventDefault() stops the reload, and an empty errors object means valid.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>P4</b><h3>Skills checklist with counter</h3></div>
+                <p class="goal">Goal: six skills as checkboxes, a live count of the selected ones and a warning above three.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/p4_skills.jsx"></pre><div class="out" id="p4"></div></div>
+                <p class="result">The selected skills are an array in state. The warning appears from the fourth skill.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>P5</b><h3>Video lecture challenge: course feedback form</h3></div>
+                <p class="goal">Goal: name, 8-digit student ID, a star rating, optional topics and comments (max 300 with a live count); validate and thank the student by name. Bonus: disable Submit while a required field is empty.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/p5_feedback.jsx"></pre><div class="out" id="p5"></div></div>
+                <p class="result">Submit stays disabled until name, ID and rating are filled (the bonus). An ID that is not exactly 8 digits shows an error.</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <h2>Practice: React Router study guide</h2>
+                <p>Each answer is also a tiny working demo. They use MemoryRouter so they can live inside these cards.</p>
+            </div>
+
+            <article class="ex">
+                <div class="ex-head"><b>R1</b><h3>Link or anchor?</h3></div>
+                <p class="goal">Question: what does &lt;Link to="/profile"&gt; do differently from &lt;a href="/profile"&gt;?</p>
+                <p class="answer">Link changes the URL with the History API, and React Router only redraws the matching route, so nothing reloads and state stays. A plain &lt;a&gt; makes the browser load a new page, so React starts again and state is lost.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/r1_link_vs_anchor.jsx"></pre><div class="out" id="r1"></div></div>
+                <p class="result">Press +1 a few times and follow a Link: the count stays. Follow the plain &lt;a&gt;: the page reloads and the count is 0 again.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>R2</b><h3>Two URL parameters</h3></div>
+                <p class="goal">Question: for /products/:productId/reviews/:reviewId, how do you read both parameters?</p>
+                <p class="answer"><code>const { productId, reviewId } = useParams();</code> Both are strings, so use Number() before doing math.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/r2_two_params.jsx"></pre><div class="out" id="r2"></div></div>
+                <p class="result">The two links change the address and the component reads the new values.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>R3</b><h3>Redirect without going back</h3></div>
+                <p class="goal">Question: after a successful submit you go to /success, and Back must not return to the form. Which call?</p>
+                <p class="answer"><code>navigate('/success', { replace: true });</code> It replaces the form's history entry instead of adding a new one.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/r3_replace.jsx"></pre><div class="out" id="r3"></div></div>
+                <p class="result">Go to sign up, submit a name, then press Back: it goes to Home and skips the form.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>R4</b><h3>What is &lt;Outlet /&gt; for?</h3></div>
+                <p class="goal">Question: what does &lt;Outlet /&gt; do, and where does it go?</p>
+                <p class="answer">It goes inside a parent layout (for example between the navbar and the footer) and marks where the matching child route is drawn.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/r4_outlet.jsx"></pre><div class="out" id="r4"></div></div>
+                <p class="result">The navbar and footer stay. Only the middle part changes.</p>
+            </article>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@remix-run/router@1.19.2/dist/router.umd.min.js"></script>
+    <script src="https://unpkg.com/react-router@6.26.2/dist/umd/react-router.production.min.js"></script>
+    <script src="https://unpkg.com/react-router-dom@6.26.2/dist/umd/react-router-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+    <script type="text/babel" data-type="module" src="practice/p1_multi_step.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/p2_char_counter.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/p3_contact_form.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/p4_skills.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/p5_feedback.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/r1_link_vs_anchor.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/r2_two_params.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/r3_replace.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/r4_outlet.jsx"></script>
+    <script src="loader.js"></script>
+</body>
+</html>

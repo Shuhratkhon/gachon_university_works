@@ -1,0 +1,138 @@
+* {
+    box-sizing:border-box;
+}
+body {
+    margin:0;
+    min-height:100vh;
+    font-family:"Segoe UI",system-ui,sans-serif;
+    background:linear-gradient(160deg,#4f8fe8,#2a4ea0 55%,#1c2f66);
+    color:#fff;
+}
+.wrap {
+    max-width:560px;
+    margin:0 auto;
+    padding:30px 20px 50px;
+}
+.back {
+    color:#dbe7ff;
+    text-decoration:none;
+}
+h1 {
+    font-size:34px;
+    margin:8px 0 16px;
+}
+button,
+input {
+    font:inherit;
+}
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+    outline:3px solid #ffd166;
+    outline-offset:2px;
+}
+.tabs {
+    display:flex;
+    gap:6px;
+    margin-bottom:10px;
+}
+.tabs button {
+    flex:1;
+    padding:8px;
+    border:none;
+    border-radius:8px;
+    background:#ffffff26;
+    color:#fff;
+    cursor:pointer;
+}
+.tabs button.on {
+    background:#fff;
+    color:#1c2f66;
+    font-weight:700;
+}
+.search {
+    display:flex;
+    gap:6px;
+}
+.search input {
+    flex:1;
+    min-width:0;
+    padding:10px 12px;
+    border-radius:8px;
+    border:none;
+}
+.search button,
+.locate {
+    padding:10px 16px;
+    border:none;
+    border-radius:8px;
+    background:#ffd166;
+    color:#1c2f66;
+    font-weight:700;
+    cursor:pointer;
+}
+.locate {
+    margin-top:8px;
+    background:#ffffff26;
+    color:#fff;
+    font-weight:600;
+}
+.panel {
+    margin-top:20px;
+    background:#ffffff1f;
+    border:1px solid #ffffff40;
+    border-radius:20px;
+    padding:24px;
+    text-align:center;
+    min-height:220px;
+}
+.place {
+    margin:0;
+    font-size:18px;
+    font-weight:600;
+}
+.big {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+}
+.icon {
+    font-size:64px;
+}
+.temp {
+    font-size:64px;
+    font-weight:300;
+}
+.desc {
+    margin:0 0 18px;
+    font-size:18px;
+}
+.facts {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+}
+.facts div {
+    background:#ffffff1f;
+    border-radius:12px;
+    padding:10px;
+    display:flex;
+    flex-direction:column;
+}
+.facts small {
+    color:#dbe7ff;
+}
+.loading {
+    margin-top:70px;
+}
+.error {
+    margin-top:60px;
+    color:#ffe0e0;
+    font-weight:600;
+}
+.credit {
+    text-align:center;
+    color:#dbe7ff;
+    font-size:12px;
+}

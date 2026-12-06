@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 14 | API Integration</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="topbar">
+        <a class="brand" href="../index.html">Web Programming Course</a>
+        <a class="home-link" href="../index.html">← All weekly homeworks</a>
+    </header>
+
+    <main class="container" id="main">
+        <section class="hero">
+            <p class="eyebrow">WEEK 14 · FETCHING REAL DATA</p>
+            <h1>Connecting React to <span>real APIs</span></h1>
+            <p class="lead">The last week: getting live data into React. The homework is my Week 13 router portfolio, now reading everything from the GitHub API through a custom
+                <code>useFetch</code> hook. The practice covers the repository explorer and the study guide questions, each with a working demo.</p>
+            <div class="tags"><span>fetch</span><span>async/await</span><span>custom hook</span><span>AbortController</span><span>GitHub REST API</span><span>res.ok</span></div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <h2>Homework</h2>
+                <p>Also covers the "GitHub API portfolio" code challenge.</p>
+            </div>
+            <div class="hw-grid">
+                <article class="hw">
+                    <span class="label">HOMEWORK</span>
+                    <h3>GitHub-powered portfolio</h3>
+                    <p>My React Router portfolio connected to the GitHub API. <code>hooks/useFetch.js</code> handles loading, errors and cancelling.
+                        Projects lists my repositories with a language filter, <code>/projects/:name</code> shows one repository and its latest commits (3, or 5 on request),
+                        and About shows my GitHub avatar, bio and followers.</p>
+                    <a class="btn" href="github_portfolio/index.html">Open the app →</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <h2>Practice: working with APIs</h2>
+                <p>The demos call public APIs (GitHub and JSONPlaceholder). GitHub allows 60 requests an hour without a key, so a busy hour can hit the limit; the demos say so when it happens.</p>
+            </div>
+
+            <article class="ex">
+                <div class="ex-head"><b>X1</b><h3>Video lecture challenge: GitHub repository explorer</h3></div>
+                <p class="goal">Goal: a username input that loads the 10 most recently updated repositories, with a spinner, cards (name, description, stars, language, last update) that open on GitHub, and a message for an unknown user. Bonus: a language filter.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/x1_repo_explorer.jsx"></pre><div class="out" id="x1"></div></div>
+                <p class="result">It starts with the professor's account. A new search aborts the old request, 404 and the rate limit have their own messages, and the dropdown (the bonus) lists only the languages that were found.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>S1</b><h3>Study guide 1: async work inside an effect</h3></div>
+                <p class="goal">Question: why can't the useEffect callback itself be async?</p>
+                <p class="answer">An async function always returns a Promise, but React expects an effect to return nothing or a cleanup function, so the cleanup would be lost. The fix: define an async function inside the effect, call it, and return the cleanup from the effect.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/s1_async_effect.jsx"></pre><div class="out" id="s1"></div></div>
+                <p class="result">Mount it and watch the log: the effect starts, the data arrives. Remove it quickly and the cleanup runs first, so the late data is ignored.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>S2</b><h3>Study guide 2: fetch a post</h3></div>
+                <p class="goal">Goal: fetch a post from JSONPlaceholder on mount and show its title, or an error message.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/s2_fetch_post.jsx"></pre><div class="out" id="s2"></div></div>
+                <p class="result">Loading, error and data are separate states, res.ok is checked and the request is aborted on cleanup. The third button shows the error case.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>S3</b><h3>Study guide 3: res.json() and JSON.parse</h3></div>
+                <p class="goal">Question: what is the difference between JSON.parse(text) and response.json()?</p>
+                <p class="answer">response.json() belongs to the Fetch API: it reads the body and parses it, and returns a Promise. JSON.parse(text) is synchronous and parses a string that I already have.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/s3_json_vs_parse.jsx"></pre><div class="out" id="s3"></div></div>
+                <p class="result">Both buttons reach the same user by the two routes.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>S4</b><h3>Study guide 4: status and content type</h3></div>
+                <p class="goal">Question: the request seems to work but the data looks wrong. How do you check the status code and content type in code?</p>
+                <p class="answer">Read <code>res.status</code> and <code>res.headers.get('content-type')</code>, and check <code>res.ok</code> (true for 200–299) before parsing the body.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/s4_status_check.jsx"></pre><div class="out" id="s4"></div></div>
+                <p class="result">A good request, a 404 and an HTML page give three different reports.</p>
+            </article>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+    <script type="text/babel" data-type="module" src="practice/x1_repo_explorer.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/s1_async_effect.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/s2_fetch_post.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/s3_json_vs_parse.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/s4_status_check.jsx"></script>
+    <script src="loader.js"></script>
+</body>
+</html>

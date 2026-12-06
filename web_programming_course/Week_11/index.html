@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 11 | React Components and Props</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="topbar">
+        <a class="brand" href="../index.html">Web Programming Course</a>
+        <a class="home-link" href="../index.html">← All weekly homeworks</a>
+    </header>
+
+    <main class="container" id="main">
+        <section class="hero">
+            <p class="eyebrow">WEEK 11 · REACT COMPONENTS AND PROPS</p>
+            <h1>Building pages from <span>small components</span></h1>
+            <p class="lead">This week we started React. Below are my homework, the in-class task and all the practice exercises.
+                Everything runs right in the browser: React and Babel are loaded from a CDN, so there is no build step.
+                Each practice card shows the real file on the left and the running component on the right.</p>
+            <div class="tags"><span>components</span><span>props</span><span>children</span><span>.map() + key</span><span>conditional rendering</span></div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <h2>Homework and in-class task</h2>
+                <p>Bigger apps, each in its own folder.</p>
+            </div>
+            <div class="hw-grid">
+                <article class="hw">
+                    <span class="label">HOMEWORK</span>
+                    <h3>Portfolio gallery</h3>
+                    <p>A <code>ProjectCard</code> (title, description, tech stack, GitHub link, demo link), a <code>ProjectList</code> that renders my six real GitHub projects from an array, and a <code>FilterBar</code> that filters them by technology with <code>useState</code>.</p>
+                    <a class="btn" href="portfolio_gallery/index.html">Open the app →</a>
+                </article>
+                <article class="hw">
+                    <span class="label">IN-CLASS TASK 11-A</span>
+                    <h3>Student directory</h3>
+                    <p>A <code>StudentProfileCard</code> with five props (name, studentId, major, year, gpa), used for three students, with my own CSS. I also added a search box and a GPA badge.</p>
+                    <a class="btn" href="student_directory/index.html">Open the app →</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <h2>Class practice</h2>
+                <p>Exercises from the lecture, the Monday lab and the study guide.</p>
+            </div>
+
+            <article class="ex">
+                <div class="ex-head"><b>E1</b><h3>My first component</h3></div>
+                <p class="goal">Goal: write one function that returns JSX and use it more than once.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/e1_welcome.jsx"></pre><div class="out" id="e1"></div></div>
+                <p class="result">Three separate lines from one component. Each &lt;Welcome /&gt; is its own copy.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>E2</b><h3>StudentCard (fill in the blanks)</h3></div>
+                <p class="goal">Goal: make <code>&lt;StudentCard name="Alice" id="20231234" major="CS" /&gt;</code> work, then add a card with my own ID.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/e2_student_card.jsx"></pre><div class="out" id="e2"></div></div>
+                <p class="result">The props are destructured right in the function parameters. The second card has my ID 202537358.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>E3</b><h3>ProfileCard with a default prop</h3></div>
+                <p class="goal">Goal: name, role, email and an optional avatarUrl that has a default value.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/e3_profile_card.jsx"></pre><div class="out" id="e3"></div></div>
+                <p class="result">The professor's card has no avatarUrl, so the default letter circle is used. Mine uses my GitHub photo.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>E4</b><h3>List of notifications</h3></div>
+                <p class="goal">Goal: render an array with .map(), a stable key, and an icon picked by the notification type.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/e4_notifications.jsx"></pre><div class="out" id="e4"></div></div>
+                <p class="result">Four notifications, each with the right icon and color. The key is the id.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>E5</b><h3>Layout with props.children</h3></div>
+                <p class="goal">Goal: one reusable Card that wraps whatever is placed between its tags.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/e5_card_children.jsx"></pre><div class="out" id="e5"></div></div>
+                <p class="result">The same Card shows a list, a sentence and another sentence.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>E6</b><h3>ProductCard code challenge</h3></div>
+                <p class="goal">Goal: name, price, rating and inStock. Bonus 1: "4.5 / 5 stars". Bonus 2: "Out of Stock" when inStock is false.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/e6_product_card.jsx"></pre><div class="out" id="e6"></div></div>
+                <p class="result">Both bonuses done. The prices are formatted with commas and the headset is faded out and marked "Out of Stock".</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>E7</b><h3>Rendering a list with keys</h3></div>
+                <p class="goal">Goal: render an array with .map() and give every item a unique, stable key.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/e7_list_keys.jsx"></pre><div class="out" id="e7"></div></div>
+                <p class="result">Four classmates in a numbered list, keyed by their id.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>E8</b><h3>Conditional rendering</h3></div>
+                <p class="goal">Goal: return null, use &amp;&amp; and use a ternary to show different content.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/e8_conditional.jsx"></pre><div class="out" id="e8"></div></div>
+                <p class="result">Press the button to switch: the banner, the message and the button label all change.</p>
+            </article>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+    <script type="text/babel" data-type="module" src="practice/e1_welcome.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/e2_student_card.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/e3_profile_card.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/e4_notifications.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/e5_card_children.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/e6_product_card.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/e7_list_keys.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/e8_conditional.jsx"></script>
+    <script src="loader.js"></script>
+</body>
+</html>

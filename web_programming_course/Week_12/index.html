@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 12 | React State and Effects</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="topbar">
+        <a class="brand" href="../index.html">Web Programming Course</a>
+        <a class="home-link" href="../index.html">← All weekly homeworks</a>
+    </header>
+
+    <main class="container" id="main">
+        <section class="hero">
+            <p class="eyebrow">WEEK 12 · USESTATE AND USEEFFECT</p>
+            <h1>Making components <span>remember and react</span></h1>
+            <p class="lead">Monday was about state (useState) and Friday was about side effects (useEffect): timers, fetching data and cleaning up.
+                Here are the two homework apps and every practice exercise. The code on the left is the real file, the right side is it running.</p>
+            <div class="tags"><span>useState</span><span>useEffect</span><span>cleanup</span><span>fetch</span><span>localStorage</span><span>AbortController</span></div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <h2>Homework</h2>
+                <p>One app for each class.</p>
+            </div>
+            <div class="hw-grid">
+                <article class="hw">
+                    <span class="label">MONDAY HOMEWORK</span>
+                    <h3>Interactive shopping cart</h3>
+                    <p>Six products with a name, price and picture, add and remove buttons, quantity controls and a cart sidebar with the total.
+                        The <code>ShoppingCart</code> component owns the cart state and saves it in <code>localStorage</code>, so the cart survives a refresh. Extra: free shipping over 50,000₩.</p>
+                    <a class="btn" href="shopping_cart/index.html">Open the app →</a>
+                </article>
+                <article class="hw">
+                    <span class="label">FRIDAY HOMEWORK</span>
+                    <h3>Weather dashboard</h3>
+                    <p>Temperature, wind, humidity and a description from the Open-Meteo API. Search by city or by coordinates;
+                        <code>useEffect</code> fetches on every change with loading and error states (city not found, bad coordinates, rate limit, no connection).
+                        Bonus: a "Use my location" button.</p>
+                    <a class="btn" href="weather_dashboard/index.html">Open the app →</a>
+                </article>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <h2>Monday practice: useState</h2>
+                <p>The code challenge, the video lecture challenge, the study guide exercises and the last-slide practice.</p>
+            </div>
+
+            <article class="ex">
+                <div class="ex-head"><b>M1</b><h3>Code challenge: counter with history</h3></div>
+                <p class="goal">Goal: +1, -1 and Reset, a history of the last 5 values and an Undo button, with two state variables.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/m1_counter_history.jsx"></pre><div class="out" id="m1"></div></div>
+                <p class="result">The history is always a new array (spread + slice), never changed in place. Undo is disabled when there is nothing to undo.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>M2</b><h3>Shopping cart counter</h3></div>
+                <p class="goal">Goal: three items with - and + buttons, no quantity below 0, and a total from quantity × price.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/m2_shopping_counter.jsx"></pre><div class="out" id="m2"></div></div>
+                <p class="result">One state object maps each item to its quantity. The total is calculated while rendering, so it never gets out of sync.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>M3</b><h3>Toggle visibility</h3></div>
+                <p class="goal">Goal: a Show / Hide details button that toggles a paragraph with boolean state.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/m3_toggle.jsx"></pre><div class="out" id="m3"></div></div>
+                <p class="result">The button flips <code>open</code>, and its label and aria-expanded change with it.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>M4</b><h3>Add and remove items</h3></div>
+                <p class="goal">Goal: an input and an Add button that add items to an array, and a ✕ on each item that removes it.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/m4_todo_list.jsx"></pre><div class="out" id="m4"></div></div>
+                <p class="result">Add uses spread, remove uses filter, and each item has its own id for the key. Empty text is ignored.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>M5</b><h3>Lifting state up</h3></div>
+                <p class="goal">Goal: a ScoreBoard parent with two child score boxes and a combined total.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/m5_lift_state.jsx"></pre><div class="out" id="m5"></div></div>
+                <p class="result">The scores live in the parent, so it can add them up. The children only get values and callbacks.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>M6</b><h3>Live word count</h3></div>
+                <p class="goal">Goal: a live word count under a textarea, using useState.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/m6_word_count.jsx"></pre><div class="out" id="m6"></div></div>
+                <p class="result">Only the text is state. Words and characters are worked out from it on every render.</p>
+            </article>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <h2>Friday practice: useEffect</h2>
+                <p>The code challenge, the video lecture challenge, the study guide and the last-slide practice.</p>
+            </div>
+
+            <article class="ex">
+                <div class="ex-head"><b>F1</b><h3>Code challenge: GitHub user lookup</h3></div>
+                <p class="goal">Goal: search a GitHub username and show the avatar, name, bio, followers and repos, with loading and a 404 message. Bonus: abort the previous request.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/f1_github_lookup.jsx"></pre><div class="out" id="f1"></div></div>
+                <p class="result">The effect runs when the searched name changes and its cleanup aborts the old request (the bonus). 404, the rate limit and no connection each get their own message.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>F2</b><h3>Video lecture challenge: GitHub profile with debounce</h3></div>
+                <p class="goal">Goal: fetch a profile while the user types, with loading, avatar, name, repo count, bio and a 404 message. Bonus: 500ms debounce.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/f2_github_debounce.jsx"></pre><div class="out" id="f2"></div></div>
+                <p class="result">Typing quickly only sends one request, because the timer is cancelled on every new key.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>F3</b><h3>Page title sync</h3></div>
+                <p class="goal">Goal: change document.title as the user types, and restore it in the cleanup.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/f3_page_title.jsx"></pre><div class="out" id="f3"></div></div>
+                <p class="result">Look at the browser tab while typing. When the box is empty, the cleanup puts the normal title back.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>F4</b><h3>Fetch a user from an API</h3></div>
+                <p class="goal">Goal: fetch a user from JSONPlaceholder and show the name and email, with "Loading..." and error handling.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/f4_fetch_user.jsx"></pre><div class="out" id="f4"></div></div>
+                <p class="result">An effect with an empty dependency array runs once. The async function lives inside the effect.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>F5</b><h3>Stopwatch with cleanup</h3></div>
+                <p class="goal">Goal: Start, Stop and Reset with setInterval in an effect, cleaned up properly.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/f5_stopwatch.jsx"></pre><div class="out" id="f5"></div></div>
+                <p class="result">The interval exists only while running. The cleanup clears it on Stop, Reset or when leaving the page.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>F6</b><h3>Live character count with useEffect</h3></div>
+                <p class="goal">Goal: a live character count for an input, using useEffect (Friday's last-slide practice).</p>
+                <div class="ex-body"><pre class="code" data-src="practice/f6_char_count_effect.jsx"></pre><div class="out" id="f6"></div></div>
+                <p class="result">Done with an effect as asked. text.length during rendering would be simpler, which is what the "you might not need an effect" slide says.</p>
+            </article>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+    <script type="text/babel" data-type="module" src="practice/m1_counter_history.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/m2_shopping_counter.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/m3_toggle.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/m4_todo_list.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/m5_lift_state.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/m6_word_count.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/f1_github_lookup.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/f2_github_debounce.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/f3_page_title.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/f4_fetch_user.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/f5_stopwatch.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/f6_char_count_effect.jsx"></script>
+    <script src="loader.js"></script>
+</body>
+</html>
