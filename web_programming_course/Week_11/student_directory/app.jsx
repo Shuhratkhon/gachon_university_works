@@ -4,7 +4,7 @@
 // and a colored GPA badge (green 4.0+, blue 3.0+, orange under 3.0).
 
 const students = [
-  { studentId: '202537358', name: 'Shuhratkhon Izatullaev', major: 'Computer Engineering', year: 1, gpa: 4.1 },
+  { studentId: '202537358', name: 'Shuhratkhon Izatullaev', major: 'Computer Engineering', year: 2, gpa: 4.1 },
   { studentId: '202512045', name: 'Kim Seoyeon', major: 'Software', year: 1, gpa: 3.6 },
   { studentId: '202498310', name: 'Bobur Toshmatov', major: 'Artificial Intelligence', year: 2, gpa: 2.9 },
 ];
