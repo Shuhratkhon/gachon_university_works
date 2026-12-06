@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Web Programming Course</title>
+    <meta name="description" content="Weekly homework and practice for the Gachon University web programming course.">
+    <link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin>
     <style>
         :root {
             --bg: #0f172a;
@@ -102,6 +104,9 @@
             overflow: hidden;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
+            /* performance: skip rendering cards that are off screen */
+            content-visibility: auto;
+            contain-intrinsic-size: auto 220px;
         }
 
         .week-card:hover {
@@ -431,6 +436,7 @@
             opacity: 0;
             transform: rotate(45deg);
             animation: star-fall 7s linear infinite;
+            will-change: transform, opacity;
         }
 
         .shooting-star::after {
@@ -524,8 +530,9 @@
            target="_blank" 
            rel="noopener noreferrer"
            title="GitHub – Shuhratkhon">
-            <img src="https://github.com/Shuhratkhon.png" 
+            <img src="https://avatars.githubusercontent.com/Shuhratkhon?s=112&v=4"
                  alt="Shuhratkhon GitHub profile"
+                 width="56" height="56" decoding="async" fetchpriority="high"
                  onerror="this.src='https://unavatar.io/github/Shuhratkhon'; this.onerror=null;">
         </a>
     </header>
@@ -806,12 +813,13 @@
         <section class="week-card" id="week9">
             <div class="week-header">
                 <h2>Week 9</h2>
-                <span class="badge">Accessibility Audit</span>
+                <span class="badge">Accessibility &amp; Performance</span>
             </div>
             <div class="week-body">
-                <p class="section-title">Web Accessibility</p>
+                <p class="section-title">Accessibility &amp; Performance</p>
                 <div class="btn-grid">
                     <a class="btn" href="Week_9/index.html">Accessibility Audit</a>
+                    <a class="btn" href="Week_9/performance/index.html">Performance Optimization</a>
                 </div>
             </div>
         </section>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 9 | Performance Optimization</title>
+    <meta name="description" content="Lighthouse performance audit of my web programming course site and the fixes I made.">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="topbar">
+        <a class="brand" href="../../index.html">Web Programming Course</a>
+        <a class="home-link" href="../../index.html">← All weekly homeworks</a>
+    </header>
+
+    <main class="container" id="main">
+        <section class="hero">
+            <p class="eyebrow">WEEK 09 · PERFORMANCE</p>
+            <h1>Making <span>my course site</span> load faster</h1>
+            <p class="lead">After the accessibility audit I ran a Lighthouse Performance audit on the main course page. Then I fixed the things it pointed at, so the page downloads less and the browser does less work.</p>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">WHAT I CHANGED</p>
+                    <h2>Fixes on the course page</h2>
+                </div>
+            </div>
+            <ul class="checklist">
+                <li><b>Smaller profile picture.</b> The avatar is shown at 56px, but the page was downloading the full 460px image. Now it asks GitHub for a 112px version (2× for sharp screens).</li>
+                <li><b>Image size in the HTML.</b> I added <code>width</code> and <code>height</code> to the avatar, so the header doesn't jump when the picture loads (less layout shift).</li>
+                <li><b>Load the avatar early.</b> A <code>preconnect</code> to the GitHub avatar server and <code>fetchpriority="high"</code> start the download sooner, and <code>decoding="async"</code> keeps it from blocking the page.</li>
+                <li><b>Skip off-screen cards.</b> The 14 week cards use <code>content-visibility: auto</code>, so the browser only renders the ones you can actually see.</li>
+                <li><b>Smoother animation.</b> The shooting stars only animate <code>transform</code> and <code>opacity</code>, and <code>will-change</code> moves them to their own layer, so they don't repaint the page.</li>
+                <li><b>Meta description.</b> Lighthouse also asked for one, so the page now has it.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">ALREADY GOOD</p>
+                    <h2>Things I kept</h2>
+                </div>
+            </div>
+            <ul class="checklist">
+                <li>All CSS is inside the page, so there is no extra request for a stylesheet.</li>
+                <li>No web fonts or JavaScript libraries on the main page, only system fonts.</li>
+                <li>Animations turn off for people who choose reduced motion.</li>
+            </ul>
+        </section>
+
+        <footer>Built for the Web Programming Course · <a href="https://github.com/Shuhratkhon" target="_blank" rel="noopener noreferrer">@Shuhratkhon</a></footer>
+    </main>
+</body>
+</html>
