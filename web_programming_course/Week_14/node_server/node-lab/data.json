@@ -1,0 +1,10 @@
+{
+  "student": "Shuhratkhon Izatullaev",
+  "university": "Gachon University",
+  "semester": "2026 Fall",
+  "courses": [
+    { "code": "K0126002", "name": "Web Programming", "topics": ["HTML", "CSS", "JavaScript", "React", "Node.js"] },
+    { "code": "DM", "name": "Discrete Mathematics", "topics": ["Sets", "Matrices", "Number theory", "Graphs"] },
+    { "code": "ML", "name": "Machine Learning", "topics": ["Classification", "PCA", "Ensembles"] }
+  ]
+}

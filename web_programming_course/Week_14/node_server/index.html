@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Week 14_2 | Node.js Server</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        /* terminal output, same palette as the code panels */
+        pre.term {
+            background:#020617;
+            color:#86efac;
+            border:1px solid #334155;
+            border-radius:10px;
+            padding:14px;
+            margin:10px 0 0;
+            overflow-x:auto;
+            font:13px/1.5 Consolas, monospace;
+        }
+        pre.term .cmd { color:#93c5fd; }
+        table.routes { width:100%; border-collapse:collapse; margin:12px 0; }
+        table.routes th, table.routes td { border-bottom:1px solid #334155; padding:8px; text-align:left; }
+        table.routes th { color:#a78bfa; }
+        .ex-body.single { grid-template-columns:1fr; }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="topbar">
+        <a class="brand" href="../../index.html">Web Programming Course</a>
+        <a class="home-link" href="../index.html">← Week 14 (APIs)</a>
+    </header>
+
+    <main class="container" id="main">
+        <section class="hero">
+            <p class="eyebrow">WEEK 14 · PART 2 · NODE.JS</p>
+            <h1>JavaScript on the <span>server side</span></h1>
+            <p class="lead">Until now all my JavaScript ran in the browser. This week it runs on my computer with Node.js: a small web server made with the
+                built-in <code>http</code> module, a command line grade calculator that reads and writes files with <code>fs</code>, and four short exercises.
+                Every terminal output below was copied from a real run on my laptop (Node 22).</p>
+            <div class="tags"><span>Node.js</span><span>http</span><span>fs</span><span>npm</span><span>dotenv / .env</span><span>CommonJS modules</span></div>
+        </section>
+
+        <!-- ===== homework ===== -->
+        <section class="section">
+            <div class="section-heading">
+                <h2>Homework: a simple Node.js server</h2>
+                <p>Lab: <code>npm init -y</code>, a <code>server.js</code> with <code>http.createServer</code>, <code>npm start</code>, and the port read from <code>.env</code> with dotenv.</p>
+            </div>
+            <article class="ex">
+                <div class="ex-head"><b>HW</b><h3>node-lab/server.js</h3></div>
+                <div class="ex-body">
+                    <pre class="code" data-src="node-lab/server.js"></pre>
+                    <div class="out">
+                        <table class="routes">
+                            <tr><th>Request</th><th>Status</th><th>Answer</th></tr>
+                            <tr><td><code>GET /</code></td><td>200</td><td>Welcome text</td></tr>
+                            <tr><td><code>GET /time</code></td><td>200</td><td>ISO, Seoul and Unix time</td></tr>
+                            <tr><td><code>GET /data</code></td><td>200</td><td>data.json, read with fs (bonus)</td></tr>
+                            <tr><td><code>GET /hello?name=…</code></td><td>200 / 400</td><td>A greeting, or 400 with no name (my extra)</td></tr>
+                            <tr><td><code>POST /</code></td><td>405</td><td>Only GET is allowed</td></tr>
+                            <tr><td>anything else</td><td>404</td><td>Not found</td></tr>
+                        </table>
+<pre class="term"><span class="cmd">&gt; npm install</span>
+added 1 package in 16s
+<span class="cmd">&gt; npm start</span>
+Server running at http://localhost:3077
+<span class="cmd">&gt; curl localhost:3077/time</span>
+{
+  "iso": "2026-12-14T10:42:40.507Z",
+  "seoul": "14/12/2026, 19:42:40",
+  "unix": 1797244960
+}
+<span class="cmd">&gt; curl "localhost:3077/hello?name=Shuhratkhon"</span>
+{ "message": "Hello, Shuhratkhon! 👋" }
+<span class="cmd">&gt; curl localhost:3077/nope</span>
+{ "error": "Not found", "path": "/nope" }</pre>
+                        <p>The server log prints every request: <code>7:42:40 PM GET /time</code>.
+                            <code>.env</code> is in <code>.gitignore</code>, so only <code>.env.example</code> is on GitHub.</p>
+                        <p><a class="btn" href="https://github.com/Shuhratkhon/gachon_university_works/tree/main/web_programming_course/Week_14/node_server/node-lab">All lab files on GitHub →</a></p>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- ===== personal page ===== -->
+        <section class="section">
+            <div class="section-heading">
+                <h2>Personal page: Node.js behind my contact form</h2>
+                <p>GitHub Pages only serves files, so the server lives in its own folder of my portfolio repo.</p>
+            </div>
+            <div class="hw-grid">
+                <article class="hw">
+                    <span class="label">PORTFOLIO</span>
+                    <h3>Contact server</h3>
+                    <p>My portfolio's React contact form can now send messages to <code>server/server.js</code>, also made with only <code>http</code>.
+                        <code>POST /api/contact</code> checks the name, email and message again on the server (422 with the errors if something is wrong),
+                        saves the message to <code>messages.json</code> with <code>fs</code> and prints it to the log. It only accepts requests from my own site (CORS).
+                        Until the server is online, the form falls back to opening the email app, so it always works.</p>
+                    <a class="btn" href="https://shuhratkhon.github.io/portfolio/#contact">The form →</a>
+                    <a class="btn" href="https://github.com/Shuhratkhon/portfolio/tree/main/server">Server code →</a>
+                </article>
+            </div>
+        </section>
+
+        <!-- ===== practice challenge ===== -->
+        <section class="section">
+            <div class="section-heading">
+                <h2>Practice challenge: grade calculator CLI</h2>
+                <p><code>grades.js</code> reads students from a JSON file, averages their scores, grades them on Gachon's 4.5 scale (A+ to F), writes <code>grades.json</code> and prints a table.</p>
+            </div>
+            <article class="ex">
+                <div class="ex-head"><b>CLI</b><h3>grade-cli/grades.js + grading.js</h3></div>
+                <div class="ex-body">
+                    <pre class="code" data-src="grade-cli/grades.js"></pre>
+                    <div class="out">
+<pre class="term"><span class="cmd">&gt; node grades.js</span>
++------------------------+---------+-------+--------+
+| Name                   | Average | Grade | Points |
++------------------------+---------+-------+--------+
+| Shuhratkhon Izatullaev |    95.0 | A+    |    4.5 |
+| Kim Seoyeon            |    87.3 | B+    |    3.5 |
+| Aziz Karimov           |    77.0 | C+    |    2.5 |
+| Park Minjun            |    63.8 | D     |    1.0 |
+| Laylo Rahimova         |    54.3 | F     |    0.0 |
++------------------------+---------+-------+--------+
+Class average: 75.5  (C+)
+
+Saved 5 results to grades.json
+<span class="cmd">&gt; node grades.js bad.json</span>
+Error: Bad has a bad score: "abc" (must be a number from 0 to 100).
+<span class="cmd">&gt; node grades.js missing.json</span>
+Error: File not found: missing.json</pre>
+                        <p>Bad input never crashes: it prints one clear line and exits with code 1. The grading rules are in <code>grading.js</code>, which both Node and this page load.</p>
+                    </div>
+                </div>
+            </article>
+            <article class="ex">
+                <div class="ex-head"><b>TRY</b><h3>Run it with your own data</h3></div>
+                <div class="ex-body single"><div class="out" id="grade-demo"></div></div>
+            </article>
+        </section>
+
+        <!-- ===== practice exercises ===== -->
+        <section class="section">
+            <div class="section-heading">
+                <h2>Practice exercises</h2>
+                <p>Each one is a real Node script in <code>practice/</code>. Where Node's idea can be shown in a browser, there is a demo too.</p>
+            </div>
+
+            <article class="ex">
+                <div class="ex-head"><b>E1</b><h3>readFileSync vs readFile</h3></div>
+                <p class="goal">JavaScript has one thread. <code>readFileSync</code> holds it until the file is read; <code>readFile</code> returns at once and the callback runs later. Look at the order of the lines.</p>
+                <div class="ex-body">
+                    <pre class="code" data-src="practice/e1_sync_vs_async.js"></pre>
+                    <div class="out">
+<pre class="term"><span class="cmd">&gt; node e1_sync_vs_async.js</span>
+1. before readFileSync
+2. readFileSync finished: 863 characters (nothing else could run meanwhile)
+3. before readFile
+4. after readFile - this prints first, the file is still being read
+5. readFile callback: 863 characters (arrived later)</pre>
+                        <div id="e1" style="margin-top:12px"></div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>E2</b><h3>module.exports vs exports</h3></div>
+                <p class="goal"><code>require()</code> always returns <code>module.exports</code>. <code>exports</code> is only a second name for the same object, so <code>exports = {...}</code> points it somewhere else and exports nothing.</p>
+                <div class="ex-body">
+                    <pre class="code" data-src="practice/e2_modules/wrong_exports.js"></pre>
+                    <div class="out">
+                        <pre class="code" data-src="practice/e2_modules/main.js"></pre>
+<pre class="term"><span class="cmd">&gt; node e2_modules/main.js</span>
+math_tools: [ 'average', 'max' ] -&gt; average([80, 90, 100]) = 90
+wrong_exports: { stillWorks: true }
+typeof wrong.hello = undefined</pre>
+                        <p>Only <code>stillWorks</code> survived: it was added before the link broke. <code>hello</code> and <code>alsoLost</code> went to an object nobody exports.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>E3</b><h3>Listing files and their sizes</h3></div>
+                <p class="goal"><code>fs.readdirSync</code> gives the names, <code>fs.statSync</code> the size and whether it is a folder (skipped). A folder can be given as an argument; the default is <code>process.cwd()</code>.</p>
+                <div class="ex-body">
+                    <pre class="code" data-src="practice/e3_list_files.js"></pre>
+                    <div class="out">
+<pre class="term"><span class="cmd">&gt; node e3_list_files.js ../node-lab</span>
+.env.example                        57 B
+.gitignore                          19 B
+README.md                          419 B
+data.json                          454 B
+package-lock.json                  682 B
+package.json                       345 B
+server.js                         2.3 KB
+----------------------------------------
+7 files                           4.3 KB</pre>
+                        <div id="e3" style="margin-top:12px"></div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>E4</b><h3>Why node_modules goes in .gitignore</h3></div>
+                <p class="goal"><code>npm install</code> rebuilds it exactly from <code>package.json</code> + <code>package-lock.json</code>, so saving it in Git only adds weight.
+                    It can also hold files built for one operating system, which break on another.</p>
+                <div class="ex-body">
+                    <pre class="code" data-src="practice/e4_gitignore.txt"></pre>
+                    <div class="out">
+                        <p>Measured on my laptop:</p>
+                        <table class="routes">
+                            <tr><th>Project</th><th>node_modules</th></tr>
+                            <tr><td>my lab (only dotenv)</td><td>13 files, 105 KB</td></tr>
+                            <tr><td>the two files that rebuild it</td><td>package.json + package-lock.json = about 1 KB</td></tr>
+                        </table>
+                        <p>Even one small package is 100 times bigger than the two files that describe it. A React project pulls in hundreds of packages,
+                            so the gap grows to tens of megabytes. That's why the <code>.gitignore</code> starts with <code>node_modules/</code>.</p>
+                    </div>
+                </div>
+            </article>
+        </section>
+    </main>
+
+    <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7.26.4/babel.min.js"></script>
+    <script src="grade-cli/grading.js"></script>
+    <script type="text/babel" data-type="module" src="demos.jsx"></script>
+    <script src="../loader.js"></script>
+</body>
+</html>

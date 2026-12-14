@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Shuhratkhon Izatullaev",
+    "average": 95,
+    "grade": "A+",
+    "points": 4.5
+  },
+  {
+    "name": "Kim Seoyeon",
+    "average": 87.3,
+    "grade": "B+",
+    "points": 3.5
+  },
+  {
+    "name": "Aziz Karimov",
+    "average": 77,
+    "grade": "C+",
+    "points": 2.5
+  },
+  {
+    "name": "Park Minjun",
+    "average": 63.8,
+    "grade": "D",
+    "points": 1
+  },
+  {
+    "name": "Laylo Rahimova",
+    "average": 54.3,
+    "grade": "F",
+    "points": 0
+  }
+]
