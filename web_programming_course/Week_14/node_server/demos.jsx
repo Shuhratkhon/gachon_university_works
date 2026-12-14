@@ -11,34 +11,45 @@ const SAMPLE = `[
   { "name": "Laylo Rahimova", "scores": [55, 49, 61, 52] }
 ]`;
 
+// my Node.js server on Render (node-lab/server.js)
+const API = 'https://shuhratkhon-node-lab.onrender.com';
+
 function GradeDemo() {
   const [text, setText] = useState(SAMPLE);
   const [result, setResult] = useState('');
   const [error, setError] = useState('');
+  const [info, setInfo] = useState('');
+  const [busy, setBusy] = useState(false);
 
-  function run() {
+  // the text goes to the server as it is, so Node does all the checking and grading
+  async function run() {
     setResult('');
     setError('');
-    let students;
+    setInfo('Sending to my Node.js server... (free server sleeps, first answer can take up to 1 minute)');
+    setBusy(true);
+    const start = Date.now();
     try {
-      students = JSON.parse(text);
+      const res = await fetch(API + '/grades', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: text });
+      const data = await res.json();
+      if (res.ok) setResult(data.table);
+      else setError('Error from server (' + res.status + '): ' + data.error);
+      setInfo('Answered by Node.js on Render in ' + (Date.now() - start) + ' ms');
     } catch {
-      return setError('Error: this is not valid JSON.');
+      setInfo('');
+      setError('Could not reach the server. It may still be waking up, try again in a minute.');
     }
-    try {
-      setResult(Grading.makeTable(Grading.gradeStudents(students)));
-    } catch (err) {
-      setError('Error: ' + err.message);
-    }
+    setBusy(false);
   }
 
   return (
     <div>
-      <p>Edit the students (try a score of 120 or "abc") and run it:</p>
+      <p>Edit the students (try a score of 120 or "abc") and run it on the real server:</p>
       <textarea rows={8} value={text} onChange={(e) => setText(e.target.value)} style={{ width: '100%', fontFamily: 'Consolas, monospace' }} />
       <p>
-        <button onClick={run}>node grades.js</button> <button onClick={() => setText(SAMPLE)}>Reset data</button>
+        <button onClick={run} disabled={busy}>{busy ? 'Running...' : 'POST /grades'}</button>{' '}
+        <button onClick={() => setText(SAMPLE)}>Reset data</button>
       </p>
+      {info && <p className="ok">{info}</p>}
       {result && <pre className="term">{result}</pre>}
       {error && <p className="err">{error}</p>}
     </div>
