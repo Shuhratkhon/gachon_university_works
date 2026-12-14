@@ -99,7 +99,7 @@ Server running at http://localhost:3077
         <section class="section">
             <div class="section-heading">
                 <h2>Personal page: Node.js behind my contact form</h2>
-                <p>GitHub Pages only serves files, so the server lives in its own folder of my portfolio repo.</p>
+                <p>GitHub Pages only serves files, so the server lives in its own folder of my portfolio repo and runs on Render.</p>
             </div>
             <div class="hw-grid">
                 <article class="hw">
@@ -108,7 +108,7 @@ Server running at http://localhost:3077
                     <p>My portfolio's React contact form can now send messages to <code>server/server.js</code>, also made with only <code>http</code>.
                         <code>POST /api/contact</code> checks the name, email and message again on the server (422 with the errors if something is wrong),
                         saves the message to <code>messages.json</code> with <code>fs</code> and prints it to the log. It only accepts requests from my own site (CORS).
-                        Until the server is online, the form falls back to opening the email app, so it always works.</p>
+                        It runs live on Render: <a href="https://shuhratkhon-contact.onrender.com/health">https://shuhratkhon-contact.onrender.com/health</a>. If server is ever down, form falls back to opening email app.</p>
                     <a class="btn" href="https://shuhratkhon.github.io/portfolio/#contact">The form →</a>
                     <a class="btn" href="https://github.com/Shuhratkhon/portfolio/tree/main/server">Server code →</a>
                 </article>
