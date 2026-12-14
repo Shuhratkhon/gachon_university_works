@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Score Review | Shuhratkhon Izatullaev</title>
+    <meta name="description" content="Task list, explanation and link for each updated Web Programming task (Weeks 9-14).">
+    <link rel="stylesheet" href="../Week_11/style.css">
+    <style>
+        table.review { width:100%; border-collapse:collapse; background:#1e293b; border:1px solid #334155; border-radius:12px; overflow:hidden; font-size:.92rem; }
+        table.review th { background:linear-gradient(90deg,#1e3a8a,#312e81); color:#f1f5f9; text-align:left; padding:10px; }
+        table.review td { padding:10px; border-top:1px solid #334155; vertical-align:top; color:#f1f5f9; }
+        table.review td:first-child { color:#a78bfa; font-weight:700; white-space:nowrap; }
+        table.review a { color:#60a5fa; }
+        .st { display:inline-block; padding:2px 10px; border-radius:999px; font-size:.8rem; font-weight:700; white-space:nowrap; }
+        .done { background:#052e16; color:#4ade80; }
+        .part { background:#3b2f0b; color:#facc15; }
+        .miss { background:#3f0d0d; color:#f87171; }
+        .who { background:#1e293b; border:1px solid #334155; border-radius:12px; padding:14px 18px; margin-top:14px; color:#cbd5e1; }
+        .who b { color:#f1f5f9; }
+        .summary { display:flex; gap:12px; flex-wrap:wrap; margin-top:14px; }
+        .summary div { background:#1e293b; border:1px solid #334155; border-radius:12px; padding:10px 16px; }
+        .summary b { font-size:1.4rem; display:block; }
+        .table-wrap { overflow-x:auto; }
+    </style>
+</head>
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="topbar">
+        <a class="brand" href="../index.html">Web Programming Course</a>
+        <a class="home-link" href="../index.html">← All weekly homeworks</a>
+    </header>
+
+    <main class="container" id="main">
+        <section class="hero">
+            <p class="eyebrow">SCORE REVIEW REQUEST</p>
+            <h1>Updated tasks: <span>Weeks 9–14</span></h1>
+            <p class="lead">Each row: task from lecture notes, what was required, what I completed, and direct link to my work.
+                Status is honest: tasks still missing are marked missing.</p>
+            <div class="who">
+                <b>Shuhratkhon Izatullaev</b> · Student ID 202537358 · Computer Engineering, 2nd year<br>
+                Course site: <a href="https://shuhratkhon.github.io/gachon_university_works/web_programming_course/index.html">shuhratkhon.github.io/gachon_university_works/web_programming_course</a><br>
+                Code: <a href="https://github.com/Shuhratkhon/gachon_university_works/tree/main/web_programming_course">github.com/Shuhratkhon/gachon_university_works</a> ·
+                Portfolio: <a href="https://shuhratkhon.github.io/portfolio/">shuhratkhon.github.io/portfolio</a>
+            </div>
+            <div class="summary" id="summary"></div>
+        </section>
+
+        <!-- ================= WEEK 9 ================= -->
+        <section class="section">
+            <div class="section-heading"><h2>Week 9: Accessibility and Performance</h2></div>
+            <div class="table-wrap"><table class="review">
+                <tr><th>Task</th><th>What was required</th><th>What I completed</th><th>Link</th><th>Status</th></tr>
+                <tr><td>9_1 HW</td><td>Lighthouse accessibility audit of own page, fix found issues, before/after documentation.</td>
+                    <td>Audited course site, listed each problem with its fix (problem → fix), page itself passes checks: skip link, keyboard, lang, focus outlines.</td>
+                    <td><a href="../Week_9/index.html">Accessibility audit</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>9_1 E1–E3</td><td>E1 div-button → real &lt;button&gt;. E2 proper alt text. E3 run Lighthouse, fix 2 issues.</td>
+                    <td>Same fixes are explained inside audit page, but not as 3 separate exercises.</td>
+                    <td><a href="../Week_9/index.html">Accessibility audit</a></td><td><span class="st part">Partly</span></td></tr>
+                <tr><td>9_2 HW</td><td>Lighthouse performance audit, apply optimizations, report.</td>
+                    <td>6 fixes on course page: smaller avatar, width/height on image, preconnect + fetchpriority, content-visibility on cards, will-change on animation, meta description.</td>
+                    <td><a href="../Week_9/performance/index.html">Performance optimization</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>9_2 E1–E3</td><td>E1 run Lighthouse, read results. E2 WebP vs JPEG with &lt;picture&gt;/srcset. E3 add defer to scripts, before/after.</td>
+                    <td>Not done as separate exercises.</td>
+                    <td>–</td><td><span class="st miss">Missing</span></td></tr>
+            </table></div>
+        </section>
+
+        <!-- ================= WEEK 11 ================= -->
+        <section class="section">
+            <div class="section-heading"><h2>Week 11: React components, props and state</h2></div>
+            <div class="table-wrap"><table class="review">
+                <tr><th>Task</th><th>What was required</th><th>What I completed</th><th>Link</th><th>Status</th></tr>
+                <tr><td>11_1 HW1</td><td>StudentProfileCard component with 5 props (name, studentId, major, year, gpa), render 3 cards.</td>
+                    <td>StudentProfileCard with exactly those 5 props, directory of cards with search by name or ID, my real ID included.</td>
+                    <td><a href="../Week_11/student_directory/index.html">Student directory</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>11_1 HW2</td><td>Portfolio gallery component on personal page.</td>
+                    <td>Gallery of 6 real GitHub repositories with technology filter buttons.</td>
+                    <td><a href="../Week_11/portfolio_gallery/index.html">Portfolio gallery</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>11_1 Lecture</td><td>React and JSX, function components, props, lists and conditions, composition.</td>
+                    <td>Short notes on all 5 topics.</td>
+                    <td><a href="../Week_11/index.html">Week 11 lecture notes</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>11_1 E1–E8</td><td>Practice: first component, StudentCard, ProfileCard default prop, lists, props.children, ProductCard, keys, conditional rendering.</td>
+                    <td>8 exercises, each with code and running result.</td>
+                    <td><a href="../Week_11/index.html#e1">E1</a> · <a href="../Week_11/index.html#e2">E2</a> · <a href="../Week_11/index.html#e3">E3</a> · <a href="../Week_11/index.html#e4">E4</a> · <a href="../Week_11/index.html#e5">E5</a> · <a href="../Week_11/index.html#e6">E6</a> · <a href="../Week_11/index.html#e7">E7</a> · <a href="../Week_11/index.html#e8">E8</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>11_2 Activity</td><td>In-class lecture activity code / sprint quiz.</td>
+                    <td>Not on my page.</td>
+                    <td>–</td><td><span class="st miss">Missing</span></td></tr>
+                <tr><td>11_2 E1</td><td>StudentCard: fill in blanks (name, id, major props).</td>
+                    <td>StudentCard completed.</td>
+                    <td><a href="../Week_11/index.html#e2">E2 on my page</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>11_2 E2</td><td>Tally study sessions: Decrease, Increase, Reset with functional updates.</td>
+                    <td>Counter with all 3 buttons, setCount(c =&gt; c + 1) style.</td>
+                    <td><a href="../Week_11/index.html#e9">E9 on my page</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>11_2 E3</td><td>Set display name: controlled input, live greeting.</td>
+                    <td>Controlled input, greeting updates while typing.</td>
+                    <td><a href="../Week_11/index.html#e10">E10 on my page</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>11_2 E4</td><td>Reading list: add and remove items immutably, stable IDs, form submit.</td>
+                    <td>Same skill done in Week 12 "add and remove items" (array in state, add with form, remove with filter).</td>
+                    <td><a href="../Week_12/index.html#m4">Week 12 M4</a></td><td><span class="st part">Partly</span></td></tr>
+                <tr><td>11_2 E5</td><td>Reveal study hint: boolean toggle with aria-expanded.</td>
+                    <td>Same skill done in Week 12 "toggle visibility".</td>
+                    <td><a href="../Week_12/index.html#m3">Week 12 M3</a></td><td><span class="st part">Partly</span></td></tr>
+                <tr><td>11_2 E6</td><td>Track assignment progress: mark done with map, filter by status, clear completed.</td>
+                    <td>Toggle with map, all/todo/done filter, "Clear completed" button.</td>
+                    <td><a href="../Week_11/index.html#e11">E11 on my page</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>11_2 E7</td><td>Lab profile: two fields in one state object, message on submit.</td>
+                    <td>One state object for name and ID, checks 9-digit ID on submit.</td>
+                    <td><a href="../Week_11/index.html#e12">E12 on my page</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>11_2 E8</td><td>Saved note: useEffect saves note to localStorage.</td>
+                    <td>Note saved on every change, still there after reload.</td>
+                    <td><a href="../Week_11/index.html#e13">E13 on my page</a></td><td><span class="st done">Done</span></td></tr>
+            </table></div>
+        </section>
+
+        <!-- ================= WEEK 12 ================= -->
+        <section class="section">
+            <div class="section-heading"><h2>Week 12: useState and useEffect</h2></div>
+            <div class="table-wrap"><table class="review">
+                <tr><th>Task</th><th>What was required</th><th>What I completed</th><th>Link</th><th>Status</th></tr>
+                <tr><td>12_1 HW</td><td>Interactive shopping cart (tasks 1–5): product catalog, cart array in state, sidebar with live total, +/− quantity.</td>
+                    <td>Campus store with 6 products, cart sidebar, quantity buttons, subtotal, shipping rule, total, empty cart.</td>
+                    <td><a href="../Week_12/shopping_cart/index.html">Shopping cart</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>12_1 Challenge</td><td>Counter with history (last 5 values) and Undo.</td>
+                    <td>+1, −1, Reset, last 5 values, Undo.</td>
+                    <td><a href="../Week_12/index.html#m1">M1</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>12_1 E1</td><td>Show and hide details with boolean state.</td><td>Toggle button switches text and paragraph.</td>
+                    <td><a href="../Week_12/index.html#m3">M3</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>12_1 E2</td><td>Add and remove tasks (array in state, remove with filter).</td><td>Input adds, ✕ removes.</td>
+                    <td><a href="../Week_12/index.html#m4">M4</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>12_1 E3</td><td>Lifting state up: parent score board, two player children, total.</td><td>Parent holds both scores, children get props and callbacks.</td>
+                    <td><a href="../Week_12/index.html#m5">M5</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>12_2 HW</td><td>Weather dashboard (Open-Meteo): city or coordinates, useEffect refetch, loading and error, geolocation.</td>
+                    <td>Search by city or coordinates, "use my location", loading and error states.</td>
+                    <td><a href="../Week_12/weather_dashboard/index.html">Weather dashboard</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>12_2 Challenge</td><td>GitHub user lookup with debounce and AbortController.</td><td>Search, 500 ms debounce, 404 message, old request cancelled.</td>
+                    <td><a href="../Week_12/index.html#f1">F1</a> · <a href="../Week_12/index.html#f2">F2</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>12_2 E1</td><td>Page title sync with cleanup.</td><td>Input sets document.title, cleanup restores it.</td>
+                    <td><a href="../Week_12/index.html#f3">F3</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>12_2 E2</td><td>Fetch user from API once on mount, loading and error.</td><td>JSONPlaceholder user 1, name and email.</td>
+                    <td><a href="../Week_12/index.html#f4">F4</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>12_2 E3</td><td>Stopwatch with setInterval and cleanup.</td><td>Start, Stop, Reset, interval cleared.</td>
+                    <td><a href="../Week_12/index.html#f5">F5</a></td><td><span class="st done">Done</span></td></tr>
+            </table></div>
+        </section>
+
+        <!-- ================= WEEK 13 ================= -->
+        <section class="section">
+            <div class="section-heading"><h2>Week 13: Forms and React Router</h2></div>
+            <div class="table-wrap"><table class="review">
+                <tr><th>Task</th><th>What was required</th><th>What I completed</th><th>Link</th><th>Status</th></tr>
+                <tr><td>13_1 HW</td><td>Student profile editor: name, 9-digit ID, major, year radios, bio with counter, photo preview, validation, preview card. Stretch: skill tags.</td>
+                    <td>All fields validated, 9-digit ID check, live bio counter, photo preview, profile card on submit, skill tags with Enter and ×.</td>
+                    <td><a href="../Week_13/profile_editor/index.html">Profile editor</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>13_1 Challenge</td><td>Multi-step registration: validated steps, "Step X of Y", data kept on Previous, full object logged.</td>
+                    <td>3 steps with review step, Next disabled until valid, data kept, object logged on submit.</td>
+                    <td><a href="../Week_13/index.html#p1">P1</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>13_1 Practice</td><td>Course evaluation / feedback form.</td>
+                    <td>Name, 9-digit ID, star rating, topic checkboxes, comments with 300 limit, Submit disabled until required fields filled.</td>
+                    <td><a href="../Week_13/index.html#p5">P5</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>13_1 Personal</td><td>React form on personal page.</td>
+                    <td>React contact form on portfolio: name, email, message validated with error under each field, "Thank you, name!", reset.</td>
+                    <td><a href="https://shuhratkhon.github.io/portfolio/#contact">Portfolio contact</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>13_1 E1–E3</td><td>Bio field with live count, contact form with validation, checklist.</td>
+                    <td>Textarea capped at 200 with counter, contact form validation, skills checklist with counter.</td>
+                    <td><a href="../Week_13/index.html#p2">P2</a> · <a href="../Week_13/index.html#p3">P3</a> · <a href="../Week_13/index.html#p4">P4</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>13_2 HW</td><td>Portfolio as React SPA: Layout with NavLink, Home/About/Projects/Contact, data.js, /projects/:id, 404.</td>
+                    <td>All routes, shared Layout, projects from data.js, detail page per project, 404 page.</td>
+                    <td><a href="../Week_13/router_portfolio/index.html">Router portfolio</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>13_2 Practice</td><td>Course catalog: home, course list, /courses/:id with useParams, about, 404. Bonus: NavLink.</td>
+                    <td>All 5 routes, detail page with useParams, highlighted NavLink.</td>
+                    <td><a href="../Week_13/course_catalog/index.html">Course catalog</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>13_2 E1–E4</td><td>E1 Link vs &lt;a href&gt;. E2 two URL params. E3 redirect after submit (replace). E4 what Outlet does.</td>
+                    <td>Each answered with working demo.</td>
+                    <td><a href="../Week_13/index.html#r1">R1</a> · <a href="../Week_13/index.html#r2">R2</a> · <a href="../Week_13/index.html#r3">R3</a> · <a href="../Week_13/index.html#r4">R4</a></td><td><span class="st done">Done</span></td></tr>
+            </table></div>
+        </section>
+
+        <!-- ================= WEEK 14 ================= -->
+        <section class="section">
+            <div class="section-heading"><h2>Week 14: APIs and Node.js</h2></div>
+            <div class="table-wrap"><table class="review">
+                <tr><th>Task</th><th>What was required</th><th>What I completed</th><th>Link</th><th>Status</th></tr>
+                <tr><td>14_1 HW</td><td>GitHub-powered portfolio: custom useFetch hook, avatar/bio/followers, repo list with language filter, /projects/:name with last 3 commits.</td>
+                    <td>useFetch with loading, errors and cancel; About from GitHub; repo list with filter; repo page with latest commits.</td>
+                    <td><a href="../Week_14/github_portfolio/index.html">GitHub portfolio</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>14_1 Practice</td><td>GitHub repository explorer: 10 latest repos, spinner, cards, 404 for unknown user. Bonus: language filter.</td>
+                    <td>All parts and bonus filter.</td>
+                    <td><a href="../Week_14/index.html#x1">X1</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>14_1 E1–E4</td><td>E1 why useEffect can't be async. E2 fetch post #1 on mount. E3 JSON.parse vs res.json(). E4 checking status and content type.</td>
+                    <td>Each answered with working demo.</td>
+                    <td><a href="../Week_14/index.html#s1">S1</a> · <a href="../Week_14/index.html#s2">S2</a> · <a href="../Week_14/index.html#s3">S3</a> · <a href="../Week_14/index.html#s4">S4</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>14_2 HW</td><td>Simple Node.js server: npm init, http.createServer, GET / and /time, 404, npm start, PORT from .env. Bonus: /data with fs.</td>
+                    <td>All routes plus bonus /data, extra /hello and 405, dotenv. Tested, real output on page.</td>
+                    <td><a href="../Week_14/node_server/index.html">Node.js server</a> · <a href="https://github.com/Shuhratkhon/gachon_university_works/tree/main/web_programming_course/Week_14/node_server/node-lab">code</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>14_2 Personal</td><td>Node.js on personal page (contact form backend).</td>
+                    <td>Contact server written and tested locally (validation, saves with fs, logs). Not deployed online yet; form uses email until then.</td>
+                    <td><a href="https://github.com/Shuhratkhon/portfolio/tree/main/server">Server code</a></td><td><span class="st part">Partly</span></td></tr>
+                <tr><td>14_2 Practice</td><td>Grade calculator CLI: read students.json, averages, grades, write grades.json, table, clear errors.</td>
+                    <td>Done with 4.5 scale, error handling, browser demo.</td>
+                    <td><a href="../Week_14/node_server/index.html#grade-demo">Grade calculator</a></td><td><span class="st done">Done</span></td></tr>
+                <tr><td>14_2 E1–E4</td><td>E1 readFileSync vs readFile. E2 module.exports vs exports. E3 list files and sizes. E4 why node_modules in .gitignore.</td>
+                    <td>Real Node scripts with output, demos for E1 and E3.</td>
+                    <td><a href="../Week_14/node_server/index.html#e1">E1</a> · <a href="../Week_14/node_server/index.html#e3">E3</a> · <a href="../Week_14/node_server/index.html">all</a></td><td><span class="st done">Done</span></td></tr>
+            </table></div>
+        </section>
+    </main>
+
+    <script>
+        // count statuses for summary at top
+        const count = (c) => document.querySelectorAll('.st.' + c).length;
+        document.getElementById('summary').innerHTML =
+            `<div><b style="color:#4ade80">${count('done')}</b>done</div>` +
+            `<div><b style="color:#facc15">${count('part')}</b>partly</div>` +
+            `<div><b style="color:#f87171">${count('miss')}</b>missing</div>`;
+    </script>
+</body>
+</html>
