@@ -4,12 +4,12 @@
 
 const { MemoryRouter, Routes, Route, NavLink, Outlet } = ReactRouterDOM;
 
-const linkStyle = ({ isActive }) => ({ fontWeight: isActive ? 700 : 400, color: isActive ? '#3158a5' : '#555' });
+const linkStyle = ({ isActive }) => ({ fontWeight: isActive ? 700 : 400, color: isActive ? '#3b82f6' : '#94a3b8' });
 
 function Layout() {
   return (
-    <div style={{ border: '1px solid #c9d1e6', borderRadius: 8 }}>
-      <nav style={{ display: 'flex', gap: 12, padding: 8, background: '#eef1fa' }}>
+    <div style={{ border: '1px solid #334155', borderRadius: 8 }}>
+      <nav style={{ display: 'flex', gap: 12, padding: 8, background: '#1e293b' }}>
         <NavLink to="/" end style={linkStyle}>Home</NavLink>
         <NavLink to="/courses" style={linkStyle}>Courses</NavLink>
         <NavLink to="/contact" style={linkStyle}>Contact</NavLink>
@@ -17,7 +17,7 @@ function Layout() {
       <main style={{ padding: '6px 10px', minHeight: 40 }}>
         <Outlet />
       </main>
-      <footer style={{ padding: 6, fontSize: 12, color: '#777', borderTop: '1px solid #e1e5f0' }}>© 2026 my layout footer</footer>
+      <footer style={{ padding: 6, fontSize: 12, color: '#94a3b8', borderTop: '1px solid #334155' }}>© 2026 my layout footer</footer>
     </div>
   );
 }

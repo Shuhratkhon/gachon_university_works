@@ -21,7 +21,7 @@ function CharCount() {
         aria-label="Status message"
         style={{ width: '100%' }}
       />
-      <p style={{ color: count > 50 ? '#c0392b' : '#5a6684' }}>{count} / 60 characters</p>
+      <p style={{ color: count > 50 ? '#f87171' : '#94a3b8' }}>{count} / 60 characters</p>
     </div>
   );
 }

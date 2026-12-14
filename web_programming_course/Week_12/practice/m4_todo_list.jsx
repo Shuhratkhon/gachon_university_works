@@ -33,7 +33,7 @@ function StudyList() {
           </li>
         ))}
       </ul>
-      {items.length === 0 && <p style={{ color: '#8a93ab' }}>Nothing left to do 🎉</p>}
+      {items.length === 0 && <p style={{ color: '#94a3b8' }}>Nothing left to do 🎉</p>}
     </div>
   );
 }

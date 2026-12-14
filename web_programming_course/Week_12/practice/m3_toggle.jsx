@@ -9,7 +9,7 @@ function Toggle() {
         {open ? 'Hide details ▲' : 'Show details ▼'}
       </button>
       {open && (
-        <p style={{ background: '#eef1fa', padding: 10, borderRadius: 8 }}>
+        <p style={{ background: '#1e293b', padding: 10, borderRadius: 8 }}>
           useState gives me a value and a function to change it. When I call the function,
           React draws the component again with the new value.
         </p>

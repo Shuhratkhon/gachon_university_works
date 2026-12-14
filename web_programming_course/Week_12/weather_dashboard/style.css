@@ -5,8 +5,8 @@ body {
     margin:0;
     min-height:100vh;
     font-family:"Segoe UI",system-ui,sans-serif;
-    background:linear-gradient(160deg,#4f8fe8,#2a4ea0 55%,#1c2f66);
-    color:#fff;
+    background:linear-gradient(160deg,#4f8fe8,#2a4ea0 55%,#f1f5f9);
+    color:#f1f5f9;
 }
 .wrap {
     max-width:560px;
@@ -14,7 +14,7 @@ body {
     padding:30px 20px 50px;
 }
 .back {
-    color:#dbe7ff;
+    color:#94a3b8;
     text-decoration:none;
 }
 h1 {
@@ -28,7 +28,7 @@ input {
 button:focus-visible,
 input:focus-visible,
 a:focus-visible {
-    outline:3px solid #ffd166;
+    outline:3px solid #a78bfa;
     outline-offset:2px;
 }
 .tabs {
@@ -42,12 +42,12 @@ a:focus-visible {
     border:none;
     border-radius:8px;
     background:#ffffff26;
-    color:#fff;
+    color:#f1f5f9;
     cursor:pointer;
 }
 .tabs button.on {
-    background:#fff;
-    color:#1c2f66;
+    background:#1e293b;
+    color:#f1f5f9;
     font-weight:700;
 }
 .search {
@@ -66,15 +66,15 @@ a:focus-visible {
     padding:10px 16px;
     border:none;
     border-radius:8px;
-    background:#ffd166;
-    color:#1c2f66;
+    background:#3b82f6;
+    color:#f1f5f9;
     font-weight:700;
     cursor:pointer;
 }
 .locate {
     margin-top:8px;
     background:#ffffff26;
-    color:#fff;
+    color:#f1f5f9;
     font-weight:600;
 }
 .panel {
@@ -121,18 +121,38 @@ a:focus-visible {
     flex-direction:column;
 }
 .facts small {
-    color:#dbe7ff;
+    color:#94a3b8;
 }
 .loading {
     margin-top:70px;
 }
 .error {
     margin-top:60px;
-    color:#ffe0e0;
+    color:#fca5a5;
     font-weight:600;
 }
 .credit {
     text-align:center;
-    color:#dbe7ff;
+    color:#94a3b8;
     font-size:12px;
+}
+
+/* colors from my course index page */
+body {
+    background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 100%);
+    background-attachment:fixed;
+    color:#f1f5f9;
+}
+input,
+select,
+textarea {
+    background-color:#0f172a;
+    color:#f1f5f9;
+    border-color:#334155;
+}
+h1 {
+    background:linear-gradient(90deg,#60a5fa,#a78bfa);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
 }

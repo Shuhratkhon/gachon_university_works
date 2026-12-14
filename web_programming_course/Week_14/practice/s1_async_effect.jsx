@@ -23,7 +23,7 @@ function Loader({ log }) {
     };
   }, []);
 
-  return <p style={{ background: '#eef1fa', padding: 8, borderRadius: 6 }}>📦 I'm mounted</p>;
+  return <p style={{ background: '#1e293b', padding: 8, borderRadius: 6 }}>📦 I'm mounted</p>;
 }
 
 function App() {

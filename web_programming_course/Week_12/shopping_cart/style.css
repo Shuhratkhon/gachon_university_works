@@ -4,8 +4,8 @@
 body {
     margin:0;
     font-family:"Segoe UI",system-ui,sans-serif;
-    background:#f6f4ef;
-    color:#2b2622;
+    background:#0f172a;
+    color:#f1f5f9;
 }
 button {
     font:inherit;
@@ -13,7 +13,7 @@ button {
 }
 button:focus-visible,
 a:focus-visible {
-    outline:3px solid #e07a2f;
+    outline:3px solid #a78bfa;
     outline-offset:2px;
 }
 .layout {
@@ -26,7 +26,7 @@ a:focus-visible {
     align-items:start;
 }
 .back {
-    color:#b3561a;
+    color:#93c5fd;
     text-decoration:none;
     font-weight:600;
 }
@@ -35,7 +35,7 @@ h1 {
     margin:8px 0 2px;
 }
 .sub {
-    color:#7b716a;
+    color:#94a3b8;
     margin:0 0 18px;
 }
 .products {
@@ -44,7 +44,7 @@ h1 {
     gap:16px;
 }
 .product {
-    background:#fff;
+    background:#1e293b;
     border-radius:14px;
     padding:14px;
     box-shadow:0 3px 10px #2b262212;
@@ -62,7 +62,7 @@ h1 {
 }
 .price {
     margin:0 0 10px;
-    color:#b3561a;
+    color:#93c5fd;
     font-weight:700;
 }
 .product button {
@@ -70,16 +70,16 @@ h1 {
     padding:8px;
     border:none;
     border-radius:8px;
-    background:#2b2622;
-    color:#fff;
+    background:#3b82f6;
+    color:#f1f5f9;
 }
 .product button:hover {
-    background:#4a4039;
+    background:#2563eb;
 }
 .cart {
     position:sticky;
     top:20px;
-    background:#fff;
+    background:#1e293b;
     border-radius:16px;
     padding:20px;
     box-shadow:0 6px 20px #2b262218;
@@ -97,7 +97,7 @@ h1 {
     grid-template-columns:1fr auto;
     gap:4px 8px;
     padding:10px 0;
-    border-bottom:1px solid #eee6dc;
+    border-bottom:1px solid #334155;
 }
 .line-total {
     font-weight:600;
@@ -112,15 +112,15 @@ h1 {
     width:28px;
     height:28px;
     border-radius:50%;
-    border:1px solid #d8cfc4;
-    background:#fff;
+    border:1px solid #334155;
+    background:#1e293b;
 }
 .remove {
     justify-self:end;
-    color:#c0392b;
+    color:#f87171;
 }
 .empty {
-    color:#9a8f86;
+    color:#94a3b8;
 }
 .sum {
     display:grid;
@@ -132,8 +132,8 @@ h1 {
     width:100%;
     padding:9px;
     border-radius:8px;
-    border:1px solid #d8cfc4;
-    background:#fff;
+    border:1px solid #334155;
+    background:#1e293b;
 }
 .clear:disabled {
     opacity:.5;
@@ -146,4 +146,24 @@ h1 {
     .cart {
         position:static;
     }
+}
+
+/* colors from my course index page */
+body {
+    background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 100%);
+    background-attachment:fixed;
+    color:#f1f5f9;
+}
+input,
+select,
+textarea {
+    background-color:#0f172a;
+    color:#f1f5f9;
+    border-color:#334155;
+}
+h1 {
+    background:linear-gradient(90deg,#60a5fa,#a78bfa);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
 }

@@ -8,15 +8,15 @@ function ProductCard({ name, price, rating, inStock }) {
   const stars = '★'.repeat(full) + (rating % 1 >= 0.5 ? '⯪' : '') + '☆'.repeat(5 - Math.ceil(rating));
 
   return (
-    <div style={{ border: '1px solid #c9d1e6', borderRadius: 10, padding: 12, opacity: inStock ? 1 : 0.55 }}>
+    <div style={{ border: '1px solid #334155', borderRadius: 10, padding: 12, opacity: inStock ? 1 : 0.55 }}>
       <b>{name}</b>
       <p style={{ margin: '4px 0' }}>{price.toLocaleString()}₩</p>
-      <p style={{ margin: 0, color: '#d19a00' }} aria-hidden="true">{stars}</p>
+      <p style={{ margin: 0, color: '#facc15' }} aria-hidden="true">{stars}</p>
       <p style={{ margin: '2px 0 6px', fontSize: 13 }}>{rating} / 5 stars</p>
       {inStock ? (
-        <span style={{ color: '#1e8449' }}>In stock</span>
+        <span style={{ color: '#4ade80' }}>In stock</span>
       ) : (
-        <span style={{ color: '#c0392b', fontWeight: 700 }}>Out of Stock</span>
+        <span style={{ color: '#f87171', fontWeight: 700 }}>Out of Stock</span>
       )}
     </div>
   );

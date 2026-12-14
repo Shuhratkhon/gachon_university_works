@@ -5,7 +5,7 @@
 
 function PlayerScore({ name, score, onAdd, onReset }) {
   return (
-    <div style={{ border: '1px solid #c9d1e6', borderRadius: 10, padding: 10, textAlign: 'center' }}>
+    <div style={{ border: '1px solid #334155', borderRadius: 10, padding: 10, textAlign: 'center' }}>
       <b>{name}</b>
       <p style={{ fontSize: 28, margin: '4px 0' }}>{score}</p>
       <button onClick={onAdd}>+1 point</button>

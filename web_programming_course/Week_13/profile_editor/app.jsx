@@ -1,5 +1,5 @@
 // Week 13 homework - student profile editor (controlled components)
-// name, student id (exactly 10 digits), major (dropdown), year (radio buttons),
+// name, student id (exactly 9 digits, like Gachon IDs), major (dropdown), year (radio buttons),
 // bio with a live counter (under 200), photo with a preview. Everything is required.
 // a valid submit shows a profile card.
 // stretch goal: skills as tags (Enter adds one, × removes it)
@@ -12,7 +12,7 @@ const start = { name: '', studentId: '', major: '', year: '', bio: '', photo: ''
 function check(p) {
   const e = {};
   if (p.name.trim().length < 2) e.name = 'Please write your name.';
-  if (!/^\d{10}$/.test(p.studentId)) e.studentId = 'Student ID must be exactly 10 digits.';
+  if (!/^\d{9}$/.test(p.studentId)) e.studentId = 'Student ID must be exactly 9 digits.';
   if (!p.major) e.major = 'Choose your major.';
   if (!p.year) e.year = 'Choose your year.';
   if (!p.bio.trim()) e.bio = 'Write a short bio.';
@@ -98,8 +98,8 @@ function ProfileEditor() {
         <input id="name" name="name" value={profile.name} onChange={update} aria-invalid={!!errors.name} />
       </Field>
 
-      <Field label="Student ID (10 digits)" id="studentId" error={errors.studentId}>
-        <input id="studentId" name="studentId" inputMode="numeric" maxLength={10} value={profile.studentId}
+      <Field label="Student ID (9 digits)" id="studentId" error={errors.studentId}>
+        <input id="studentId" name="studentId" inputMode="numeric" maxLength={9} value={profile.studentId}
                onChange={update} aria-invalid={!!errors.studentId} />
       </Field>
 

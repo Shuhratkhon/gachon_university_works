@@ -26,6 +26,40 @@
 
         <section class="section">
             <div class="section-heading">
+                <h2>What the lectures covered</h2>
+                <p>My short notes from the Monday lecture, so I remember the main ideas.</p>
+            </div>
+            <div class="hw-grid">
+                <article class="hw">
+                    <span class="label">01</span>
+                    <h3>React and JSX</h3>
+                    <p>React draws the page from data. JSX looks like HTML but turns into <code>React.createElement()</code> calls. One parent element per return, <code>className</code> instead of class, and <code>{ }</code> for JavaScript.</p>
+                </article>
+                <article class="hw">
+                    <span class="label">02</span>
+                    <h3>Function components</h3>
+                    <p>A component is a function that returns JSX. Names start with a capital letter. A Fragment <code>&lt;&gt;...&lt;/&gt;</code> returns several elements without an extra div.</p>
+                </article>
+                <article class="hw">
+                    <span class="label">03</span>
+                    <h3>Props</h3>
+                    <p>Props pass data from parent to child and are read-only. I destructure them in the parameters, can give defaults, and <code>props.children</code> is whatever sits between the tags.</p>
+                </article>
+                <article class="hw">
+                    <span class="label">04</span>
+                    <h3>Lists and conditions</h3>
+                    <p><code>.map()</code> turns an array into elements, and every item needs a stable <code>key</code>. To show things conditionally: a ternary, <code>&amp;&amp;</code>, or returning <code>null</code>.</p>
+                </article>
+                <article class="hw">
+                    <span class="label">05</span>
+                    <h3>Composition</h3>
+                    <p>Big components are built from small ones with one job each, like an Avatar and a Badge inside a StudentCard. Easier to reuse and to fix.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
                 <h2>Homework and in-class task</h2>
                 <p>Bigger apps, each in its own folder.</p>
             </div>
@@ -47,7 +81,7 @@
 
         <section class="section">
             <div class="section-heading">
-                <h2>Class practice</h2>
+                <h2>Monday practice: components and props</h2>
                 <p>Exercises from the lecture, the Monday lab and the study guide.</p>
             </div>
 
@@ -107,6 +141,48 @@
                 <p class="result">Press the button to switch: the banner, the message and the button label all change.</p>
             </article>
         </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <h2>Friday practice: props and state</h2>
+                <p>The second class of the week: making components interactive with state, events and a first effect.</p>
+            </div>
+
+            <article class="ex">
+                <div class="ex-head"><b>E9</b><h3>Tally my study sessions</h3></div>
+                <p class="goal">Goal: a counter with Decrease, Increase and Reset, using functional setState updates.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/e9_study_counter.jsx"></pre><div class="out" id="e9"></div></div>
+                <p class="result"><code>prev =&gt; prev + 1</code> always uses the newest value. Decrease stops at 0.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>E10</b><h3>Set my display name</h3></div>
+                <p class="goal">Goal: a controlled input stored in state that drives a live greeting.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/e10_display_name.jsx"></pre><div class="out" id="e10"></div></div>
+                <p class="result">The greeting changes with every key, and it says "stranger" when the box is empty.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>E11</b><h3>Track my assignment progress</h3></div>
+                <p class="goal">Goal: mark tasks as done with map, filter them by status, and clear the finished ones.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/e11_assignment_progress.jsx"></pre><div class="out" id="e11"></div></div>
+                <p class="result">Checking a task makes a new array with map, the buttons filter by status, and "Clear completed" removes done tasks with filter.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>E12</b><h3>Check my lab profile</h3></div>
+                <p class="goal">Goal: two fields in one state object, checked with a simple message on submit.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/e12_lab_profile.jsx"></pre><div class="out" id="e12"></div></div>
+                <p class="result">One handleChange updates either field with <code>[e.target.name]</code>. Try my ID, 202537358.</p>
+            </article>
+
+            <article class="ex">
+                <div class="ex-head"><b>E13</b><h3>Keep a saved note</h3></div>
+                <p class="goal">Goal: useEffect saves the note to localStorage whenever it changes.</p>
+                <div class="ex-body"><pre class="code" data-src="practice/e13_saved_note.jsx"></pre><div class="out" id="e13"></div></div>
+                <p class="result">Write something and refresh the page: the note is still there.</p>
+            </article>
+        </section>
     </main>
 
     <script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
@@ -120,6 +196,11 @@
     <script type="text/babel" data-type="module" src="practice/e6_product_card.jsx"></script>
     <script type="text/babel" data-type="module" src="practice/e7_list_keys.jsx"></script>
     <script type="text/babel" data-type="module" src="practice/e8_conditional.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/e9_study_counter.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/e10_display_name.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/e11_assignment_progress.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/e12_lab_profile.jsx"></script>
+    <script type="text/babel" data-type="module" src="practice/e13_saved_note.jsx"></script>
     <script src="loader.js"></script>
 </body>
 </html>
