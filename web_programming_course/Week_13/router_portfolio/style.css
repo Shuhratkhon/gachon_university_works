@@ -230,3 +230,8 @@ h1 {
     background-clip:text;
     -webkit-text-fill-color:transparent;
 }
+
+/* buttons without their own color were showing dark text */
+button {
+    color:#f1f5f9;
+}

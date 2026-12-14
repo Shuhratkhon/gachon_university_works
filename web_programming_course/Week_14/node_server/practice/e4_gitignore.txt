@@ -1,0 +1,10 @@
+# E4 - node_modules never goes to GitHub
+# it is rebuilt from package.json + package-lock.json with npm install
+node_modules/
+
+# secrets and local settings
+.env
+
+# logs
+*.log
+npm-debug.log*
