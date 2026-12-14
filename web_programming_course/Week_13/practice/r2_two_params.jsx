@@ -8,7 +8,7 @@ const { MemoryRouter, Routes, Route, Link, useParams } = ReactRouterDOM;
 function Review() {
   const { productId, reviewId } = useParams();
   return (
-    <div style={{ background: '#eef1fa', padding: 10, borderRadius: 8 }}>
+    <div style={{ background: '#1e293b', padding: 10, borderRadius: 8 }}>
       <p style={{ margin: 0 }}>Product <b>{productId}</b>, review <b>{reviewId}</b></p>
       <p style={{ margin: 0 }}>typeof productId: {typeof productId}</p>
       <p style={{ margin: 0 }}>Number(productId) + Number(reviewId) = {Number(productId) + Number(reviewId)}</p>

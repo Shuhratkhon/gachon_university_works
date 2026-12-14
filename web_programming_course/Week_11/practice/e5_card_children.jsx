@@ -3,8 +3,8 @@
 
 function Card({ title, children }) {
   return (
-    <section style={{ border: '2px solid #3158a5', borderRadius: 10, marginBottom: 12 }}>
-      <h4 style={{ margin: 0, padding: '6px 12px', background: '#3158a5', color: '#fff' }}>{title}</h4>
+    <section style={{ border: '2px solid #3b82f6', borderRadius: 10, marginBottom: 12 }}>
+      <h4 style={{ margin: 0, padding: '6px 12px', background: '#3b82f6', color: '#fff' }}>{title}</h4>
       <div style={{ padding: '8px 12px' }}>{children}</div>
     </section>
   );

@@ -13,7 +13,7 @@ function SkillsChecklist() {
   }
 
   return (
-    <fieldset style={{ border: '1px solid #c9d1e6', borderRadius: 8 }}>
+    <fieldset style={{ border: '1px solid #334155', borderRadius: 8 }}>
       <legend>Your strongest skills</legend>
       {SKILLS.map((skill) => (
         <label key={skill} style={{ display: 'block' }}>

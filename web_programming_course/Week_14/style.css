@@ -2,19 +2,19 @@
     box-sizing:border-box;
 }
 :root {
-    --card:#202b40;
-    --line:#35425b;
-    --text:#f3f5ff;
-    --muted:#a6b5d0;
-    --blue:#8e9fff;
-    --accent:#3158a5;
+    --card:#1e293b;
+    --line:#334155;
+    --text:#f1f5f9;
+    --muted:#94a3b8;
+    --blue:#60a5fa;
+    --accent:#3b82f6;
     --red:#ff8f8f;
     --green:#7ee2a8;
-    --yellow:#ffd166;
+    --yellow:#a78bfa;
 }
 body {
     margin:0;
-    background:linear-gradient(135deg,#171f3a,#1b1942 60%,#171b3c);
+    background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 100%);
     color:var(--text);
     font:14px/1.65 "Segoe UI",system-ui,sans-serif;
     min-height:100vh;
@@ -50,8 +50,8 @@ textarea:focus-visible {
     align-items:center;
     gap:10px;
     padding:18px max(calc((100% - 1000px)/2),20px);
-    background:#111830cc;
-    border-bottom:1px solid #34415b;
+    background:#0f172acc;
+    border-bottom:1px solid #334155;
 }
 .brand {
     font-weight:700;
@@ -60,15 +60,15 @@ textarea:focus-visible {
     font-size:17px;
 }
 .home-link {
-    color:#cbd6ff;
+    color:#f1f5f9;
     text-decoration:none;
-    background:#26395e;
+    background:#334155;
     padding:7px 14px;
     border-radius:999px;
     font-size:13px;
 }
 .home-link:hover {
-    background:#31497a;
+    background:#3b82f6;
 }
 .container {
     max-width:1000px;
@@ -106,8 +106,8 @@ textarea:focus-visible {
     margin-top:16px;
 }
 .tags span {
-    background:#26395e;
-    color:#cbd6ff;
+    background:#312e81;
+    color:#c7d2fe;
     border-radius:999px;
     padding:4px 12px;
     font-size:12px;
@@ -165,7 +165,7 @@ textarea:focus-visible {
     align-self:flex-start;
 }
 .btn:hover {
-    background:#3d6bc4;
+    background:#2563eb;
 }
 
 /* practice cards: code on the left, running output on the right */
@@ -183,8 +183,8 @@ textarea:focus-visible {
     padding:16px 20px 0;
 }
 .ex-head b {
-    background:#26395e;
-    color:var(--blue);
+    background:#3b0764;
+    color:#e9d5ff;
     border-radius:6px;
     padding:2px 8px;
     font-family:Consolas,monospace;
@@ -206,8 +206,8 @@ textarea:focus-visible {
 pre.code {
     margin:0;
     padding:16px 18px;
-    background:#121a2e;
-    color:#d6defa;
+    background:#0b1222;
+    color:#e2e8f0;
     font:12.5px/1.55 Consolas,"Cascadia Code",monospace;
     overflow:auto;
     max-height:440px;
@@ -215,21 +215,22 @@ pre.code {
 }
 .out {
     padding:18px;
-    background:#f7f8fc;
-    color:#1b2236;
+    background:#0f172a;
+    color:#f1f5f9;
     overflow:auto;
 }
 .out button {
     font:inherit;
     padding:6px 12px;
     border-radius:6px;
-    border:1px solid #b9c3dd;
-    background:#fff;
+    border:1px solid #334155;
+    background:#334155;
+    color:#f1f5f9;
     cursor:pointer;
     margin:2px;
 }
 .out button:hover {
-    background:#eef1fa;
+    background:#3b82f6;
 }
 .out button:disabled {
     opacity:.45;
@@ -240,16 +241,16 @@ pre.code {
 .out select {
     font:inherit;
     padding:6px 9px;
-    border:1px solid #b9c3dd;
+    border:1px solid #334155;
     border-radius:6px;
     max-width:100%;
 }
 .out .err {
-    color:#c0392b;
+    color:#f87171;
     font-size:13px;
 }
 .out .ok {
-    color:#1e8449;
+    color:#4ade80;
 }
 .result {
     color:var(--muted);
@@ -258,7 +259,7 @@ pre.code {
     border-top:1px solid var(--line);
 }
 .answer {
-    background:#26395e55;
+    background:#1e3a8a55;
     border-left:3px solid var(--blue);
     padding:10px 14px;
     margin:0 20px 14px;
@@ -268,4 +269,49 @@ pre.code {
     .ex-body {
         grid-template-columns:1fr;
     }
+}
+
+/* same look as my course index page */
+.hero h1 span {
+    background:linear-gradient(90deg,#60a5fa,#a78bfa);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+.eyebrow {
+    color:#93c5fd;
+}
+.hw,
+.ex {
+    border-radius:16px;
+    box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+.hw:hover {
+    transform:translateY(-2px);
+    transition:transform .2s;
+}
+.ex-head {
+    background:linear-gradient(90deg,#1e3a8a,#312e81);
+    padding:14px 20px;
+}
+.goal {
+    padding-top:12px;
+}
+.hw .label {
+    color:#c084fc;
+}
+.btn:hover {
+    box-shadow:0 6px 16px rgba(59,130,246,.35);
+}
+.out input,
+.out textarea,
+.out select {
+    background:#1e293b;
+    color:#f1f5f9;
+}
+.out a {
+    color:#93c5fd;
+}
+.out progress {
+    accent-color:#3b82f6;
 }

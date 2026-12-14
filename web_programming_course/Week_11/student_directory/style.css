@@ -4,8 +4,8 @@
 body {
     margin:0;
     font-family:"Segoe UI",system-ui,sans-serif;
-    background:#14213d;
-    color:#f4f6ff;
+    background:#0f172a;
+    color:#f1f5f9;
 }
 #root {
     max-width:1000px;
@@ -13,7 +13,7 @@ body {
     padding:30px 20px 60px;
 }
 .back {
-    color:#9fb4ff;
+    color:#93c5fd;
     text-decoration:none;
 }
 h1 {
@@ -25,19 +25,19 @@ h1 {
     flex-direction:column;
     gap:6px;
     max-width:340px;
-    color:#c7d0ea;
+    color:#94a3b8;
     margin-bottom:24px;
 }
 .search input {
     padding:10px 12px;
     border-radius:8px;
-    border:1px solid #3d4d74;
-    background:#1d2c50;
-    color:#fff;
+    border:1px solid #334155;
+    background:#1e293b;
+    color:#f1f5f9;
     font:inherit;
 }
 .search input:focus-visible {
-    outline:3px solid #fca311;
+    outline:3px solid #a78bfa;
 }
 .list {
     display:grid;
@@ -45,8 +45,8 @@ h1 {
     gap:18px;
 }
 .student {
-    background:#fff;
-    color:#14213d;
+    background:#1e293b;
+    color:#f1f5f9;
     border-radius:16px;
     padding:22px;
     text-align:center;
@@ -58,8 +58,8 @@ h1 {
     margin:0 auto 10px;
     display:grid;
     place-items:center;
-    background:#fca311;
-    color:#14213d;
+    background:#3b82f6;
+    color:#f1f5f9;
     font-size:22px;
     font-weight:800;
 }
@@ -75,7 +75,7 @@ dl {
     margin:0 0 14px;
 }
 dt {
-    color:#6b7593;
+    color:#94a3b8;
     font-size:13px;
 }
 dd {
@@ -90,17 +90,37 @@ dd {
     font-size:13px;
 }
 .gpa.high {
-    background:#d8f5e3;
-    color:#17733f;
+    background:#052e16;
+    color:#4ade80;
 }
 .gpa.mid {
-    background:#dde7ff;
-    color:#2a4a9a;
+    background:#312e81;
+    color:#93c5fd;
 }
 .gpa.low {
-    background:#ffe6cc;
-    color:#9a5200;
+    background:#431407;
+    color:#fdba74;
 }
 .none {
-    color:#c7d0ea;
+    color:#94a3b8;
+}
+
+/* colors from my course index page */
+body {
+    background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 100%);
+    background-attachment:fixed;
+    color:#f1f5f9;
+}
+input,
+select,
+textarea {
+    background-color:#0f172a;
+    color:#f1f5f9;
+    border-color:#334155;
+}
+h1 {
+    background:linear-gradient(90deg,#60a5fa,#a78bfa);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
 }

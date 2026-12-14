@@ -19,7 +19,7 @@ function CharCounter() {
         placeholder="Tell us about yourself (max 200 characters)"
         aria-label="About you"
       />
-      <p style={{ margin: '4px 0', color: full ? '#c0392b' : text.length > 180 ? '#d68910' : '#5a6684' }}>
+      <p style={{ margin: '4px 0', color: full ? '#f87171' : text.length > 180 ? '#facc15' : '#94a3b8' }}>
         {text.length} / {MAX} {full && '- limit reached'}
       </p>
       <button onClick={() => setText(text.slice(0, -20))} disabled={text.length === 0}>Delete 20</button>

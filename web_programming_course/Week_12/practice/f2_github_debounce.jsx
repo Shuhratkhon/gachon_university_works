@@ -46,7 +46,7 @@ function GitHubProfile() {
   return (
     <div>
       <input value={typed} onChange={(e) => setTyped(e.target.value)} placeholder="Start typing a username" aria-label="GitHub username" />
-      {status === 'idle' && <p style={{ color: '#8a93ab' }}>Type a name, e.g. torvalds</p>}
+      {status === 'idle' && <p style={{ color: '#94a3b8' }}>Type a name, e.g. torvalds</p>}
       {status === 'loading' && <p>⏳ Loading...</p>}
       {status === 'notfound' && <p className="err">No GitHub user called "{name}".</p>}
       {status === 'error' && <p className="err">Could not load (maybe the rate limit).</p>}

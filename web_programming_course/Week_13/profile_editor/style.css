@@ -4,8 +4,8 @@
 body {
     margin:0;
     font-family:"Segoe UI",system-ui,sans-serif;
-    background:#eef2f7;
-    color:#1f2a3c;
+    background:#0f172a;
+    color:#f1f5f9;
 }
 #root {
     max-width:560px;
@@ -13,7 +13,7 @@ body {
     padding:30px 20px 60px;
 }
 .back {
-    color:#2f6f6a;
+    color:#93c5fd;
     text-decoration:none;
     font-weight:600;
 }
@@ -22,7 +22,7 @@ h1 {
 }
 .editor,
 .preview {
-    background:#fff;
+    background:#1e293b;
     border-radius:16px;
     padding:26px;
     box-shadow:0 6px 18px #1f2a3c14;
@@ -49,15 +49,15 @@ button {
 .field textarea {
     width:100%;
     padding:9px 11px;
-    border:1px solid #c5cfdc;
+    border:1px solid #334155;
     border-radius:8px;
 }
 [aria-invalid=true] {
-    border-color:#d64545 !important;
-    background:#fff6f6;
+    border-color:#f87171 !important;
+    background:#450a0a;
 }
 :focus-visible {
-    outline:3px solid #2f9e94;
+    outline:3px solid #a78bfa;
     outline-offset:2px;
 }
 .radios {
@@ -65,14 +65,14 @@ button {
     gap:16px;
 }
 small {
-    color:#6b778c;
+    color:#94a3b8;
 }
 small.over {
-    color:#d64545;
+    color:#f87171;
     font-weight:700;
 }
 .error {
-    color:#d64545;
+    color:#f87171;
     margin:4px 0 0;
     font-size:13px;
 }
@@ -89,7 +89,7 @@ small.over {
     flex-wrap:wrap;
     gap:6px;
     padding:6px;
-    border:1px solid #c5cfdc;
+    border:1px solid #334155;
     border-radius:8px;
 }
 .tag-input input {
@@ -99,8 +99,8 @@ small.over {
 }
 .tag-input span,
 .tags span {
-    background:#d9f1ee;
-    color:#1f6b64;
+    background:#312e81;
+    color:#93c5fd;
     border-radius:999px;
     padding:3px 10px;
     font-size:13px;
@@ -108,7 +108,7 @@ small.over {
 .tag-input span button {
     border:none;
     background:none;
-    color:#1f6b64;
+    color:#93c5fd;
     cursor:pointer;
     padding:0 0 0 2px;
 }
@@ -118,8 +118,8 @@ small.over {
     padding:11px;
     border:none;
     border-radius:10px;
-    background:#2f6f6a;
-    color:#fff;
+    background:#3b82f6;
+    color:#f1f5f9;
     font-weight:700;
     cursor:pointer;
 }
@@ -136,7 +136,7 @@ small.over {
     margin:10px 0 2px;
 }
 .meta {
-    color:#6b778c;
+    color:#94a3b8;
     margin:0 0 12px;
 }
 .tags {
@@ -145,4 +145,24 @@ small.over {
     gap:6px;
     justify-content:center;
     margin-bottom:18px;
+}
+
+/* colors from my course index page */
+body {
+    background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 100%);
+    background-attachment:fixed;
+    color:#f1f5f9;
+}
+input,
+select,
+textarea {
+    background-color:#0f172a;
+    color:#f1f5f9;
+    border-color:#334155;
+}
+h1 {
+    background:linear-gradient(90deg,#60a5fa,#a78bfa);
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
 }

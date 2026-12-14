@@ -25,7 +25,7 @@ function ShoppingCounter() {
           <button onClick={() => change(item.id, -1)} disabled={qty[item.id] === 0}>-</button>
           <b style={{ width: 20, textAlign: 'center' }}>{qty[item.id]}</b>
           <button onClick={() => change(item.id, 1)}>+</button>
-          <span style={{ color: '#5a6684' }}>{(item.price * qty[item.id]).toLocaleString()}₩</span>
+          <span style={{ color: '#94a3b8' }}>{(item.price * qty[item.id]).toLocaleString()}₩</span>
         </div>
       ))}
       <p><b>Total: {total.toLocaleString()}₩</b></p>

@@ -61,8 +61,8 @@ function RepoExplorer() {
         <div style={{ display: 'grid', gap: 8, marginTop: 10 }}>
           {shown.map((r) => (
             <a key={r.id} href={r.html_url} target="_blank" rel="noreferrer"
-               style={{ display: 'block', border: '1px solid #c9d1e6', borderRadius: 8, padding: 8, color: 'inherit', textDecoration: 'none' }}>
-              <b style={{ color: '#3158a5' }}>{r.name}</b>
+               style={{ display: 'block', border: '1px solid #334155', borderRadius: 8, padding: 8, color: 'inherit', textDecoration: 'none' }}>
+              <b style={{ color: '#3b82f6' }}>{r.name}</b>
               <div style={{ fontSize: 13 }}>{r.description || 'No description'}</div>
               <small>★ {r.stargazers_count} · {r.language || 'n/a'} · {new Date(r.updated_at).toLocaleDateString()}</small>
             </a>

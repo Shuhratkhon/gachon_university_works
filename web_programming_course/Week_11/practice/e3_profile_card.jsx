@@ -8,7 +8,7 @@ function ProfileCard({ name, role, email, avatarUrl = null }) {
       {avatarUrl ? (
         <img src={avatarUrl} alt={name} width="56" height="56" style={{ borderRadius: '50%' }} />
       ) : (
-        <div style={{ width: 56, height: 56, borderRadius: '50%', background: '#3158a5', color: '#fff',
+        <div style={{ width: 56, height: 56, borderRadius: '50%', background: '#3b82f6', color: '#fff',
                       display: 'grid', placeItems: 'center', fontSize: 22, fontWeight: 700 }}>
           {name[0]}
         </div>

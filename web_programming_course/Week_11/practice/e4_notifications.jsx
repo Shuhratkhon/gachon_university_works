@@ -9,7 +9,7 @@ const notifications = [
   { id: 104, type: 'success', text: 'Homework 11 submitted' },
 ];
 
-const colors = { success: '#e3f6ea', warning: '#fff4d6', info: '#e6eeff' };
+const colors = { success: '#052e16', warning: '#3b2f0b', info: '#172554' };
 
 function Notification({ type, text }) {
   let icon = 'ℹ️';
