@@ -22,6 +22,9 @@
         table.routes th, table.routes td { border-bottom:1px solid #334155; padding:8px; text-align:left; }
         table.routes th { color:#a78bfa; }
         .ex-body.single { grid-template-columns:1fr; }
+        .live { background:#052e16; border:1px solid #166534; border-radius:12px; padding:14px 18px; margin-bottom:16px; line-height:1.8; }
+        .live a { color:#86efac; }
+        .live small { color:#94a3b8; }
     </style>
 </head>
 <body>
@@ -48,6 +51,12 @@
                 <h2>Homework: a simple Node.js server</h2>
                 <p>Lab: <code>npm init -y</code>, a <code>server.js</code> with <code>http.createServer</code>, <code>npm start</code>, and the port read from <code>.env</code> with dotenv.</p>
             </div>
+            <div class="live">
+                <b>🟢 Running live on Render:</b> <a href="https://shuhratkhon-node-lab.onrender.com/">https://shuhratkhon-node-lab.onrender.com</a><br>
+                Click to try: <a href="https://shuhratkhon-node-lab.onrender.com/">GET /</a> · <a href="https://shuhratkhon-node-lab.onrender.com/time">GET /time</a> · <a href="https://shuhratkhon-node-lab.onrender.com/data">GET /data</a> ·
+                <a href="https://shuhratkhon-node-lab.onrender.com/hello?name=Professor">GET /hello?name=Professor</a> · <a href="https://shuhratkhon-node-lab.onrender.com/grades">GET /grades</a> · <a href="https://shuhratkhon-node-lab.onrender.com/nope">GET /nope (404)</a><br>
+                <small>Free server sleeps when nobody uses it, so first click can take up to 1 minute.</small>
+            </div>
             <article class="ex">
                 <div class="ex-head"><b>HW</b><h3>node-lab/server.js</h3></div>
                 <div class="ex-body">
@@ -59,7 +68,9 @@
                             <tr><td><code>GET /time</code></td><td>200</td><td>ISO, Seoul and Unix time</td></tr>
                             <tr><td><code>GET /data</code></td><td>200</td><td>data.json, read with fs (bonus)</td></tr>
                             <tr><td><code>GET /hello?name=…</code></td><td>200 / 400</td><td>A greeting, or 400 with no name (my extra)</td></tr>
-                            <tr><td><code>POST /</code></td><td>405</td><td>Only GET is allowed</td></tr>
+                            <tr><td><code>GET /grades</code></td><td>200</td><td>Grade calculator: reads students.json, writes grades.json, prints table</td></tr>
+                            <tr><td><code>POST /grades</code></td><td>200 / 400</td><td>Grades students sent in body (used by calculator below)</td></tr>
+                            <tr><td><code>POST /</code></td><td>405</td><td>Only GET is allowed (except /grades)</td></tr>
                             <tr><td>anything else</td><td>404</td><td>Not found</td></tr>
                         </table>
 <pre class="term"><span class="cmd">&gt; npm install</span>
@@ -108,7 +119,8 @@ Server running at http://localhost:3077
         <section class="section">
             <div class="section-heading">
                 <h2>Practice challenge: grade calculator CLI</h2>
-                <p><code>grades.js</code> reads students from a JSON file, averages their scores, grades them on Gachon's 4.5 scale (A+ to F), writes <code>grades.json</code> and prints a table.</p>
+                <p><code>grades.js</code> reads students from a JSON file, averages their scores, grades them on Gachon's 4.5 scale (A+ to F), writes <code>grades.json</code> and prints a table.
+                    Same calculator also runs on my live server: <a href="https://shuhratkhon-node-lab.onrender.com/grades">https://shuhratkhon-node-lab.onrender.com/grades</a>, and box below sends your data to it.</p>
             </div>
             <article class="ex">
                 <div class="ex-head"><b>CLI</b><h3>grade-cli/grades.js + grading.js</h3></div>
@@ -132,12 +144,12 @@ Saved 5 results to grades.json
 Error: Bad has a bad score: "abc" (must be a number from 0 to 100).
 <span class="cmd">&gt; node grades.js missing.json</span>
 Error: File not found: missing.json</pre>
-                        <p>Bad input never crashes: it prints one clear line and exits with code 1. The grading rules are in <code>grading.js</code>, which both Node and this page load.</p>
+                        <p>Bad input never crashes: it prints one clear line and exits with code 1. The grading rules are in <code>grading.js</code>, shared by CLI and live server.</p>
                     </div>
                 </div>
             </article>
             <article class="ex">
-                <div class="ex-head"><b>TRY</b><h3>Run it with your own data</h3></div>
+                <div class="ex-head"><b>LIVE</b><h3>Run it on my Node.js server with your own data</h3></div>
                 <div class="ex-body single"><div class="out" id="grade-demo"></div></div>
             </article>
         </section>
