@@ -25,6 +25,64 @@
         <section class="section">
             <div class="section-heading">
                 <div>
+                    <p class="eyebrow">LIGHTHOUSE RESULTS</p>
+                    <h2>Before vs after</h2>
+                </div>
+            </div>
+            <p class="note">Chrome DevTools → Lighthouse, Navigation mode, Desktop, Incognito, 16 Dec 2026.
+                Before = <a href="../../index_before.html">old version of course page</a> (commit 93279ac),
+                after = <a href="../../index.html">current course page</a>.</p>
+
+            <div class="table-wrap">
+                <table class="results">
+                    <thead>
+                        <tr><th></th><th>Before</th><th>After</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Performance</td><td>100</td><td>100</td></tr>
+                        <tr><td>Accessibility</td><td>100</td><td>100</td></tr>
+                        <tr><td>Best Practices</td><td>96</td><td>96</td></tr>
+                        <tr><td>SEO</td><td>91</td><td class="better">100</td></tr>
+                        <tr><td>First Contentful Paint</td><td>0.5 s</td><td class="better">0.3 s</td></tr>
+                        <tr><td>Largest Contentful Paint</td><td>0.5 s</td><td class="better">0.3 s</td></tr>
+                        <tr><td>Total Blocking Time</td><td>0 ms</td><td>0 ms</td></tr>
+                        <tr><td>Cumulative Layout Shift</td><td>0</td><td>0</td></tr>
+                        <tr><td>"Improve image delivery"</td><td>43 KiB to save</td><td class="better">gone</td></tr>
+                        <tr><td>"Use efficient cache lifetimes"</td><td>42 KiB</td><td>5 KiB</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="shots">
+                <figure>
+                    <a href="../captures/old-scores.webp"><img src="../captures/old-scores.webp" alt="Lighthouse scores of old course page: Performance 100, Accessibility 100, Best Practices 96, SEO 91" width="1400" height="837" loading="lazy"></a>
+                    <figcaption>Before: scores (SEO 91)</figcaption>
+                </figure>
+                <figure>
+                    <a href="../captures/new-scores.webp"><img src="../captures/new-scores.webp" alt="Lighthouse scores of current course page: 100, 100, 96, SEO 100" width="1400" height="877" loading="lazy"></a>
+                    <figcaption>After: scores (SEO 100)</figcaption>
+                </figure>
+                <figure>
+                    <a href="../captures/old-metrics.webp"><img src="../captures/old-metrics.webp" alt="Old page metrics: FCP 0.5 s, LCP 0.5 s, TBT 0 ms, CLS 0, Speed Index 0.5 s, insight Improve image delivery 43 KiB" width="910" height="1320" loading="lazy"></a>
+                    <figcaption>Before: metrics, "Improve image delivery 43 KiB"</figcaption>
+                </figure>
+                <figure>
+                    <a href="../captures/new-metrics.webp"><img src="../captures/new-metrics.webp" alt="Current page metrics: FCP 0.3 s, LCP 0.3 s, TBT 0 ms, CLS 0, Speed Index 0.3 s, no image insight" width="921" height="1338" loading="lazy"></a>
+                    <figcaption>After: metrics, image warning gone</figcaption>
+                </figure>
+            </div>
+
+            <ul class="checklist">
+                <li><b>What changed:</b> SEO 91 → 100 (meta description), image warning gone (avatar 460px → 112px), FCP and LCP 0.5 s → 0.3 s.</li>
+                <li><b>Same score:</b> Performance was already 100 on desktop, because page is small and has no JS libraries.</li>
+                <li><b>Still left:</b> cache lifetime warning. GitHub Pages sets cache time itself, I can't change it on free hosting.</li>
+                <li><b>Note:</b> "before" metrics screenshot was taken from same old commit through raw.githack.com, so part of 0.5 s vs 0.3 s difference can be from different server.</li>
+            </ul>
+        </section>
+
+        <section class="section">
+            <div class="section-heading">
+                <div>
                     <p class="eyebrow">WHAT I CHANGED</p>
                     <h2>Fixes on the course page</h2>
                 </div>
