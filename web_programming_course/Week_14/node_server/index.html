@@ -25,6 +25,13 @@
         .live { background:#052e16; border:1px solid #166534; border-radius:12px; padding:14px 18px; margin-bottom:16px; line-height:1.8; }
         .live a { color:#86efac; }
         .live small { color:#94a3b8; }
+        .fixed-box { background:#1e293b; border:2px solid #3b82f6; border-radius:14px; padding:18px 22px; }
+        .fixed-box h2 { margin-top:0; }
+        .fixed-box a { color:#93c5fd; }
+        .fixed-box li { margin:6px 0; line-height:1.7; }
+        .status { padding:8px 12px; border-radius:8px; background:#0f172a; border:1px solid #334155; }
+        .status.ok { border-color:#166534; color:#86efac; }
+        .status.bad { border-color:#7f1d1d; color:#fca5a5; }
     </style>
 </head>
 <body>
@@ -43,6 +50,21 @@
                 built-in <code>http</code> module, a command line grade calculator that reads and writes files with <code>fs</code>, and four short exercises.
                 Every terminal output below was copied from a real run on my laptop (Node 22).</p>
             <div class="tags"><span>Node.js</span><span>http</span><span>fs</span><span>npm</span><span>dotenv / .env</span><span>CommonJS modules</span></div>
+        </section>
+
+        <!-- fixes after professor's feedback, kept at top so they are easy to find -->
+        <section class="section fixed-box">
+            <h2>Fixed after feedback</h2>
+            <p class="status" id="server-status">⏳ Waking up my Node.js server... (free server sleeps, first answer can take up to 1 minute)</p>
+            <ol>
+                <li><b>Node.js server now works online</b>, not only on my laptop. Open it:
+                    <a href="https://shuhratkhon-node-lab.onrender.com/">/</a> ·
+                    <a href="https://shuhratkhon-node-lab.onrender.com/time">/time</a> ·
+                    <a href="https://shuhratkhon-node-lab.onrender.com/data">/data</a> ·
+                    <a href="https://shuhratkhon-node-lab.onrender.com/hello?name=Professor">/hello?name=Professor</a></li>
+                <li><b>Grade calculator now runs on that server.</b> See result: <a href="https://shuhratkhon-node-lab.onrender.com/grades">/grades</a>,
+                    or <a href="#grade-demo">try it with your own scores</a> (box sends data to server and shows its answer).</li>
+            </ol>
         </section>
 
         <!-- ===== homework ===== -->
@@ -242,5 +264,23 @@ server.js                         2.3 KB
     <script src="grade-cli/grading.js"></script>
     <script type="text/babel" data-type="module" src="demos.jsx"></script>
     <script src="../loader.js"></script>
+    <script>
+        // ping server when page opens, so it is awake before anyone clicks
+        (function () {
+            var box = document.getElementById('server-status');
+            var start = Date.now();
+            fetch('https://shuhratkhon-node-lab.onrender.com/time')
+                .then(function (res) { return res.json(); })
+                .then(function (data) {
+                    var sec = ((Date.now() - start) / 1000).toFixed(1);
+                    box.textContent = '🟢 Server is online. It answered in ' + sec + ' s, server time in Seoul: ' + data.seoul;
+                    box.className = 'status ok';
+                })
+                .catch(function () {
+                    box.textContent = '🔴 Server did not answer. Please refresh page in a minute.';
+                    box.className = 'status bad';
+                });
+        })();
+    </script>
 </body>
 </html>
